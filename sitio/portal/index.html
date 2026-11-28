@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude Trabaja por Ti · Tu portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Portal del comprador. Lectura cómoda para mayores de 40: texto grande, alto contraste, modo claro opcional. */
+:root{
+  color-scheme:dark;
+  --fuchsia:#e8007a;--fuchsia-l:#ff2d9b;--green:#00e5a0;--green-l:#00ffc2;--green-d:#00b87a;
+  --bg:#070716;--side:#0b0b20;--card:#111129;--card2:#16163a;
+  --text:#f2f2ff;--muted:#b4b4d6;--dim:#8a8ab0;--line:rgba(255,255,255,.1);--line-f:rgba(232,0,122,.4);
+  --code:#0d1a1a;--code-line:rgba(0,229,160,.3);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f5fb;--side:#ffffff;--card:#ffffff;--card2:#f1eef8;
+  --text:#17142a;--muted:#47425e;--dim:#6b6584;--line:rgba(23,20,42,.12);--line-f:rgba(200,0,105,.35);
+  --fuchsia-l:#c80069;--green-l:#007a55;--code:#eefaf5;--code-line:rgba(0,150,100,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--green-l)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* layout */
+.app{display:flex;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;width:290px;flex:0 0 290px;background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:22px 16px}
+.brand{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:1.05rem;background:linear-gradient(90deg,var(--green-l),var(--fuchsia-l));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px}
+.prog{font-size:.82rem;color:var(--dim);margin-bottom:6px}
+.bar{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--fuchsia));transition:width .4s}
+.nav-t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:16px 8px 6px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;line-height:1.3}
+.nav a:hover,.nav a.on{background:var(--card2);color:var(--text)}
+.nav a .d{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.78rem;font-weight:800;background:var(--card2);border:1px solid var(--line)}
+.nav a.done .d{background:var(--green);color:#03140d;border-color:var(--green)}
+.nav a .lk{margin-left:auto;font-size:.8rem}
+.main{flex:1;min-width:0;padding:34px max(20px,4vw) 80px}
+.topm{display:none}
+.tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.tbtn{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font-size:.85rem}
+article{max-width:760px;margin:0 auto}
+section.page{display:none}
+section.page.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green-l);border:1px solid var(--code-line);border-radius:99px;padding:5px 12px;margin-bottom:12px}
+h1{font-size:2rem;margin-bottom:12px}
+h2{font-size:1.4rem;margin:34px 0 12px}
+h3{font-size:1.12rem;margin:22px 0 8px}
+p{margin-bottom:14px}
+ul,ol{margin:0 0 16px 24px}
+li{margin-bottom:8px}
+.lead{font-size:1.1rem;color:var(--muted)}
+b,strong{color:var(--text)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.box.tip{border-color:var(--code-line)}
+.box.warn{border-color:var(--line-f)}
+.box h3{margin-top:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--card2);color:var(--muted);margin-right:6px}
+
+/* pedidos copiables */
+.prompt{position:relative;background:var(--code);border:1px solid var(--code-line);border-radius:14px;padding:16px 16px 16px;margin:12px 0 18px;white-space:pre-wrap;font-size:.96rem;line-height:1.55}
+.prompt .lbl{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-l);margin-bottom:6px}
+.copy{float:right;margin:-4px -4px 6px 10px;background:var(--green);color:#03140d;border:0;border-radius:9px;padding:7px 12px;font-size:.82rem;font-weight:800}
+.copy.ok{background:var(--fuchsia);color:#fff}
+
+/* pruébalo */
+.try{background:linear-gradient(135deg,rgba(0,229,160,.1),rgba(232,0,122,.08));border:1px solid var(--code-line);border-radius:18px;padding:20px;margin:28px 0}
+.try h3{margin-top:0}
+.check{display:flex;gap:12px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.check input{width:24px;height:24px;flex:0 0 auto;margin-top:3px;accent-color:var(--green)}
+.done-btn{display:block;width:100%;margin-top:16px;background:linear-gradient(135deg,var(--fuchsia),var(--fuchsia-l));color:#fff;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:1rem}
+.done-btn.is{background:var(--green);color:#03140d}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.pager button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 16px;font-size:.92rem}
+
+/* inicio */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;color:var(--text)}
+.tile:hover{border-color:var(--line-f)}
+.tile .n{font-size:.75rem;font-weight:800;color:var(--dim);letter-spacing:.1em}
+.tile b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;margin:4px 0}
+.tile small{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.tile.ok{border-color:var(--green)}
+
+/* candados */
+.lock{position:relative;border:1px dashed var(--line-f);background:var(--card)}
+.lock .pill{display:inline-block;background:var(--fuchsia);color:#fff;font-size:.72rem;font-weight:800;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.unlock{display:inline-block;margin-top:10px;background:linear-gradient(135deg,var(--fuchsia),var(--fuchsia-l));color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:12px 18px}
+
+/* constructor */
+.form{display:grid;gap:14px}
+.form label{font-weight:700;font-size:.95rem}
+.form input,.form select,.form textarea{width:100%;margin-top:6px;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem}
+.form textarea{min-height:90px;resize:vertical}
+
+/* tabla antes/después */
+.ba{display:grid;gap:10px;margin:12px 0 22px}
+.ba div{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.ba .bad{border-color:var(--line-f)}
+.ba .good{border-color:var(--code-line)}
+.ba span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.ba .bad span{color:var(--fuchsia-l)}.ba .good span{color:var(--green-l)}
+@media(min-width:760px){.ba{grid-template-columns:1fr 1fr}}
+
+@media(max-width:900px){
+  .side{position:fixed;z-index:50;left:0;top:0;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.5)}
+  .side.open{transform:none}
+  .topm{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:40;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+  .main{padding-top:18px}
+  h1{font-size:1.65rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="topm"><button class="tbtn" id="menuBtn" aria-label="Abrir menú">☰ Menú</button><span class="brand">CLAUDE TRABAJA POR TI</span></div>
+<div class="app">
+<nav class="side" id="side" aria-label="Contenido">
+  <div class="brand">CLAUDE TRABAJA POR TI</div>
+  <div class="prog" id="progTxt">Tu avance: 0 de 7 días</div>
+  <div class="bar"><i id="progBar"></i></div>
+  <div class="nav" id="nav">
+    <a href="#inicio" data-p="inicio"><span class="d">★</span>Empieza aquí</a>
+    <div class="nav-t">Los 7 días</div>
+    <a href="#dia-1" data-p="dia-1"><span class="d">1</span>Pierde el miedo</a>
+    <a href="#dia-2" data-p="dia-2"><span class="d">2</span>Que te conozca</a>
+    <a href="#dia-3" data-p="dia-3"><span class="d">3</span>Adiós al papeleo</a>
+    <a href="#dia-4" data-p="dia-4"><span class="d">4</span>Escribe como profesional</a>
+    <a href="#dia-5" data-p="dia-5"><span class="d">5</span>Conecta tu día a día</a>
+    <a href="#dia-6" data-p="dia-6"><span class="d">6</span>Que trabaje solo</a>
+    <a href="#dia-7" data-p="dia-7"><span class="d">7</span>Convierte lo aprendido en ingresos</a>
+    <div class="nav-t">Tu kit</div>
+    <a href="#instrucciones" data-p="instrucciones"><span class="d">🧠</span>Instrucciones Maestras</a>
+    <a href="#constructor" data-p="constructor"><span class="d">🧱</span>Constructor de Proyectos</a>
+    <a href="#asistentes" data-p="asistentes"><span class="d">🤖</span>Pack de Asistentes</a>
+    <div class="nav-t">Bonos</div>
+    <a href="#gana" data-p="gana"><span class="d">💰</span>Gana con IA</a>
+    <a href="#cv" data-p="cv"><span class="d">📄</span>Currículum y entrevistas</a>
+    <a href="#antes-despues" data-p="antes-despues"><span class="d">⇄</span>Ejemplos Antes/Después</a>
+    <a href="#profesiones" data-p="profesiones"><span class="d">💼</span>Anexo por profesiones</a>
+    <div class="nav-t">Más herramientas</div>
+    <a href="#tutor" data-p="tutor"><span class="d">🎓</span>Tutor Personal IA<span class="lk">🔒</span></a>
+    <a href="#plantillas" data-p="plantillas"><span class="d">🗂️</span>50 Plantillas Listas<span class="lk">🔒</span></a>
+    <a href="#celular" data-p="celular"><span class="d">📱</span>Claude en tu Celular<span class="lk">🔒</span></a>
+    <a href="#servicios" data-p="servicios"><span class="d">🚀</span>Tu Primer Servicio con IA<span class="lk">🔒</span></a>
+    <div class="nav-t">Ayuda</div>
+    <a href="#soporte" data-p="soporte"><span class="d">?</span>Soporte y preguntas</a>
+  </div>
+</nav>
+
+<main class="main">
+<div class="tools"><button class="tbtn" id="themeBtn">☀️ Modo claro</button><button class="tbtn" id="sizeBtn">A+ Letra más grande</button></div>
+<article>
+
+<!-- ================= INICIO ================= -->
+<section class="page" id="p-inicio">
+  <span class="eyebrow">Bienvenida</span>
+  <h1>Hola. Qué bueno que estés aquí.</h1>
+  <p class="lead">Acabas de dar el paso que la mayoría pospone. En 7 días, con 15 minutos al día, vas a pasar de no saber qué pedirle a una inteligencia artificial a tenerla trabajando para ti.</p>
+  <div class="box tip">
+    <h3>Cómo usar este portal</h3>
+    <ol>
+      <li><b>Haz un día por vez.</b> Cada día tiene una explicación corta y un ejercicio "Pruébalo".</li>
+      <li><b>Marca el día como terminado.</b> Tu avance se guarda en este dispositivo.</li>
+      <li><b>Copia y pega sin miedo.</b> Los recuadros verdes son pedidos listos: tocas "Copiar" y los pegas en Claude.</li>
+      <li><b>Si te trabas, vuelve atrás.</b> Puedes repetir cada día las veces que quieras.</li>
+    </ol>
+  </div>
+  <p>Arriba a la derecha tienes dos botones: uno para cambiar a <b>modo claro</b> si lees mejor con fondo blanco, y otro para <b>agrandar la letra</b>.</p>
+  <h2>Tu camino</h2>
+  <div class="grid" id="tiles"></div>
+  <div class="box"><h3>Antes de empezar, una promesa</h3><p>No vas a romper nada. Claude no publica nada, no gasta tu dinero y no toca tus archivos sin que tú se lo pidas. Lo peor que puede pasar es que te responda algo que no te sirve, y en ese caso le pides otra cosa. Así de simple.</p></div>
+  <button class="done-btn" data-go="dia-1">Empezar el Día 1 →</button>
+</section>
+
+<!-- ================= DÍA 1 ================= -->
+<section class="page" id="p-dia-1" data-day="1">
+  <span class="eyebrow">Día 1 · 15 minutos</span>
+  <h1>Pierde el miedo</h1>
+  <p class="lead">Hoy creas tu cuenta, tienes tu primera conversación y aprendes la fórmula que hace que Claude te entienda a la primera.</p>
+
+  <h2>Qué es Claude, en una frase</h2>
+  <p>Claude es una inteligencia artificial creada por la empresa Anthropic. Le escribes como le escribirías a un asistente muy capaz y te responde en segundos: redacta, resume, explica, ordena ideas, revisa documentos y mucho más.</p>
+  <p>No es un buscador como Google. Google te da una lista de páginas; Claude <b>te da el trabajo hecho</b>, adaptado a lo que le pediste.</p>
+
+  <h2>Paso 1: crea tu cuenta gratis</h2>
+  <ol>
+    <li>Entra a <b>claude.ai</b> desde tu computadora o descarga la app <b>Claude</b> en tu celular (App Store o Google Play).</li>
+    <li>Toca "Continuar con Google" o escribe tu correo. Si usas tu correo, te llega un código: lo copias y listo.</li>
+    <li>Te pedirá tu nombre y que aceptes las condiciones. No necesitas tarjeta de crédito para empezar.</li>
+  </ol>
+  <div class="box tip"><b>Dato:</b> Claude actualiza su aplicación seguido. Si algún botón está en otro lugar o tiene otro nombre, no te preocupes: la idea es la misma.</div>
+
+  <h2>Paso 2: tu primera conversación</h2>
+  <p>Vas a ver un cuadro de texto. Escribe esto y presiona Enter:</p>
+  <div class="prompt"><span class="lbl">Pedido de prueba</span>Hola Claude. Tengo [tu edad] años y es la primera vez que uso una inteligencia artificial. Explícame con palabras simples, en 5 puntos cortos, qué cosas podrías hacer por mí en mi día a día.</div>
+  <p>Lee la respuesta con calma. Si algo no se entiende, escríbele: <i>"No entendí el punto 3, explícamelo con un ejemplo de la vida real"</i>. Puedes preguntarle lo que quieras, todas las veces que quieras. No se cansa ni se impacienta.</p>
+
+  <h2>Paso 3: la fórmula que lo cambia todo</h2>
+  <p>La mayoría de la gente le escribe a Claude como si fuera Google: <i>"receta de pollo"</i> o <i>"carta de renuncia"</i>. El resultado es genérico. La diferencia está en darle cuatro cosas:</p>
+  <div class="box">
+    <p><span class="tag">1. Rol</span> Quién quieres que sea. <i>"Actúa como un contador con experiencia..."</i></p>
+    <p><span class="tag">2. Contexto</span> Tu situación. <i>"Tengo un negocio pequeño de ropa, vendo por Instagram..."</i></p>
+    <p><span class="tag">3. Tarea</span> Qué necesitas exactamente. <i>"Escríbeme un mensaje para cobrarle a un cliente que se atrasó..."</i></p>
+    <p style="margin:0"><span class="tag">4. Formato</span> Cómo lo quieres. <i>"Corto, amable pero firme, para enviar por WhatsApp."</i></p>
+  </div>
+  <p>Compara estos dos pedidos:</p>
+  <div class="ba"><div class="bad"><span>Así no</span>Escríbeme un mensaje para cobrar.</div><div class="good"><span>Así sí</span>Actúa como una persona amable pero firme. Tengo una tienda de ropa y una clienta me debe 3 cuotas desde hace un mes. Escríbeme un mensaje corto para WhatsApp, sin sonar agresiva, que le proponga ponerse al día esta semana.</div></div>
+  <div class="prompt"><span class="lbl">Plantilla de la fórmula</span>Actúa como [rol]. Mi situación es [contexto]. Necesito que [tarea]. Dámelo en formato [formato: lista, mensaje corto, tabla, correo formal...].</div>
+
+  <h2>Errores comunes del primer día</h2>
+  <ul>
+    <li><b>Creer que hay que escribir perfecto.</b> Claude entiende errores de ortografía y frases a medias.</li>
+    <li><b>Quedarse con la primera respuesta.</b> Puedes pedirle "más corto", "más formal", "dame 3 opciones".</li>
+    <li><b>Pegarle datos sensibles.</b> No le pases contraseñas, números de tarjeta ni datos de salud de otras personas.</li>
+  </ul>
+
+  <div class="try"><h3>✅ Pruébalo (5 minutos)</h3>
+    <label class="check"><input type="checkbox">Creé mi cuenta en Claude.</label>
+    <label class="check"><input type="checkbox">Hice mi primera pregunta y le pedí que me aclarara algo.</label>
+    <label class="check"><input type="checkbox">Usé la fórmula rol + contexto + tarea + formato para algo real de mi vida.</label>
+    <label class="check"><input type="checkbox">Le pedí que mejorara su respuesta ("más corto", "otra opción").</label>
+    <button class="done-btn" data-done="1">Marcar Día 1 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 2 ================= -->
+<section class="page" id="p-dia-2" data-day="2">
+  <span class="eyebrow">Día 2 · 15 minutos</span>
+  <h1>Que te conozca</h1>
+  <p class="lead">Hoy le cuentas a Claude quién eres una sola vez, para que deje de responderte cosas genéricas.</p>
+
+  <h2>El problema: cada chat empieza de cero</h2>
+  <p>Cuando abres una conversación nueva, Claude no recuerda lo que hablaron antes. Por eso muchas personas se cansan de repetir "soy contadora", "tengo 58 años", "escribe formal".</p>
+  <p>La solución tiene dos partes: <b>tus preferencias personales</b> y <b>los Proyectos</b>.</p>
+
+  <h2>Parte 1: tus preferencias personales</h2>
+  <p>En la configuración de Claude (toca tu nombre o tu foto, luego "Configuración") hay un espacio donde puedes escribir qué quieres que Claude sepa de ti <b>en todas las conversaciones</b>. Copia este texto, complétalo y pégalo ahí:</p>
+  <div class="prompt"><span class="lbl">Sobre mí (completa los corchetes)</span>Me llamo [nombre], tengo [edad] años y vivo en [país]. Trabajo como [profesión o actividad]. No soy experto en tecnología: explícame todo con palabras simples y pasos numerados. Prefiero respuestas claras y no muy largas. Escríbeme en español neutro, tratándome de "tú". Cuando no estés seguro de algo, dímelo.</div>
+
+  <h2>Parte 2: los Proyectos (tu espacio con memoria)</h2>
+  <p>Un <b>Proyecto</b> es como una carpeta dentro de Claude. Adentro guardas instrucciones y documentos, y todas las conversaciones que abras en esa carpeta los tienen en cuenta.</p>
+  <p>Ejemplos de Proyectos útiles:</p>
+  <ul>
+    <li><b>"Mi trabajo"</b>: con la descripción de tu puesto y el tono de tu empresa.</li>
+    <li><b>"Mi negocio"</b>: con tus productos, precios y cómo hablas con tus clientes.</li>
+    <li><b>"Búsqueda de empleo"</b>: con tu currículum y los avisos que te interesan.</li>
+  </ul>
+  <h3>Cómo crear tu primer Proyecto</h3>
+  <ol>
+    <li>En el menú de la izquierda (en el celular, en el menú ☰) busca <b>"Proyectos"</b>.</li>
+    <li>Toca <b>"Crear proyecto"</b> o "Nuevo proyecto" y ponle un nombre, por ejemplo "Mi trabajo".</li>
+    <li>Busca la opción de <b>instrucciones del proyecto</b> y pega el texto de abajo, completado.</li>
+  </ol>
+  <div class="prompt"><span class="lbl">Instrucciones para el Proyecto "Mi trabajo"</span>En este proyecto me ayudas con mi trabajo como [puesto] en [tipo de empresa o rubro]. Mis tareas principales son: [tarea 1], [tarea 2], [tarea 3]. Mis clientes o jefes valoran [puntualidad, claridad, formalidad...]. Cuando redactes algo para mí, usa un tono [formal / cercano] y frases cortas. Antes de escribir textos largos, hazme las preguntas que necesites.</div>
+  <div class="box tip"><b>¿No sabes qué poner?</b> Usa la herramienta <a href="#constructor">Constructor de Proyectos</a> de tu kit: respondes 5 preguntas y te arma las instrucciones listas para pegar.</div>
+  <div class="box"><b>Sobre la cuenta gratuita:</b> los Proyectos están disponibles en la cuenta gratuita con algunos límites. Si algún día necesitas más, Claude te avisará; no hace falta pagar para hacer este curso.</div>
+
+  <div class="try"><h3>✅ Pruébalo (10 minutos)</h3>
+    <label class="check"><input type="checkbox">Completé y guardé "Sobre mí" en mis preferencias.</label>
+    <label class="check"><input type="checkbox">Creé mi primer Proyecto con instrucciones.</label>
+    <label class="check"><input type="checkbox">Abrí una conversación dentro del Proyecto y noté que ya me conoce.</label>
+    <button class="done-btn" data-done="2">Marcar Día 2 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 3 ================= -->
+<section class="page" id="p-dia-3" data-day="3">
+  <span class="eyebrow">Día 3 · 15 minutos</span>
+  <h1>Adiós al papeleo</h1>
+  <p class="lead">Hoy le subes documentos a Claude y te los explica, resume y ordena. Contratos, facturas, informes, apuntes: lo que te cueste leer.</p>
+
+  <h2>Cómo subir un archivo</h2>
+  <ol>
+    <li>En el cuadro donde escribes, toca el ícono de <b>clip 📎</b> o el <b>"+"</b>.</li>
+    <li>Elige el archivo: PDF, Word, Excel, una foto de un papel o una captura de pantalla.</li>
+    <li>Escribe qué quieres que haga con él y presiona Enter.</li>
+  </ol>
+  <div class="box tip"><b>Truco para papeles:</b> ¿tienes un documento impreso? Sácale una foto con el celular, con buena luz, y súbela. Claude puede leer el texto de la imagen.</div>
+
+  <h2>5 pedidos para usar hoy mismo</h2>
+  <div class="prompt"><span class="lbl">Entender un documento largo</span>Te adjunto un documento. Explícamelo como si tuviera 15 años: ¿de qué trata?, ¿qué es lo más importante?, ¿hay algo que yo deba hacer o firmar? Termina con una lista de 3 puntos para recordar.</div>
+  <div class="prompt"><span class="lbl">Revisar un contrato antes de firmar</span>Revisa este contrato desde mi lado como [inquilino / empleado / cliente]. Señálame en lenguaje simple: obligaciones que asumo, plazos, multas o penalidades, y cláusulas que conviene preguntar o negociar. Aclárame que no reemplaza a un abogado.</div>
+  <div class="prompt"><span class="lbl">Ordenar facturas o gastos</span>Te paso una foto o archivo con mis gastos del mes. Ordénalos en una tabla con: fecha, concepto, categoría (casa, comida, transporte, salud, otros) y monto. Al final, suma por categoría y dime dónde gasté más.</div>
+  <div class="prompt"><span class="lbl">Resumir un informe para tu jefe</span>Resume este informe en un correo de no más de 150 palabras para mi jefe. Primero la conclusión, después 3 datos clave y al final una recomendación concreta.</div>
+  <div class="prompt"><span class="lbl">Preparar una reunión</span>Con este documento, prepárame para una reunión de 30 minutos: dime los 5 temas que seguramente van a salir, 3 preguntas inteligentes que yo puedo hacer y posibles objeciones con cómo responderlas.</div>
+
+  <h2>Importante: revisa siempre</h2>
+  <p>Claude es muy preciso, pero <b>puede equivocarse</b>, sobre todo con números y fechas. Para cosas importantes (dinero, salud, temas legales), usa su respuesta como borrador y verifica los datos clave. Puedes pedirle: <i>"Muéstrame en qué parte del documento dice eso"</i>.</p>
+
+  <div class="try"><h3>✅ Pruébalo (10 minutos)</h3>
+    <label class="check"><input type="checkbox">Subí un documento real (o la foto de un papel).</label>
+    <label class="check"><input type="checkbox">Le pedí que me lo explicara en simple.</label>
+    <label class="check"><input type="checkbox">Le pedí que me mostrara de dónde sacó un dato importante.</label>
+    <button class="done-btn" data-done="3">Marcar Día 3 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 4 ================= -->
+<section class="page" id="p-dia-4" data-day="4">
+  <span class="eyebrow">Día 4 · 15 minutos</span>
+  <h1>Escribe como profesional</h1>
+  <p class="lead">Correos, propuestas, currículum y publicaciones que suenan a ti, listos en minutos.</p>
+
+  <h2>El secreto: que escriba con tu voz</h2>
+  <p>Lo que hace que un texto de IA suene "a robot" es que nadie le dijo cómo hablas tú. Arréglalo una sola vez con este pedido:</p>
+  <div class="prompt"><span class="lbl">Enséñale tu estilo</span>Te voy a pegar 3 mensajes o correos que escribí yo. Analiza cómo escribo: largo de las frases, palabras que uso, nivel de formalidad, cómo saludo y cómo me despido. Resúmelo en 5 reglas. Después, todo lo que te pida redactar en este chat, escríbelo siguiendo esas reglas.
+
+[pega aquí tus 3 textos]</div>
+  <div class="box tip">Guarda esas 5 reglas en las instrucciones de tu Proyecto (Día 2) y ya no tendrás que repetirlo.</div>
+
+  <h2>Pedidos listos para escribir mejor</h2>
+  <div class="prompt"><span class="lbl">Correo difícil</span>Necesito escribir un correo a [persona] sobre [tema delicado: reclamo, pedido de aumento, rechazo, disculpa]. Quiero sonar [firme / amable / profesional] sin ser agresivo. Dame 2 versiones: una corta y una más detallada.</div>
+  <div class="prompt"><span class="lbl">Mejorar algo que ya escribiste</span>Mejora este texto sin cambiar lo que quiero decir. Hazlo más claro, corrige errores y quita lo que sobra. Después explícame en 3 puntos qué cambiaste y por qué.
+
+[pega tu texto]</div>
+  <div class="prompt"><span class="lbl">Propuesta o presupuesto</span>Actúa como un consultor comercial. Ayúdame a armar una propuesta para [cliente] que necesita [servicio]. Incluye: entendimiento del problema, qué voy a hacer, en cuánto tiempo, precio de [monto] y por qué conviene elegirme. Tono profesional y cálido, máximo una página.</div>
+  <div class="prompt"><span class="lbl">Publicación para redes</span>Escríbeme 3 publicaciones para [Facebook / Instagram / LinkedIn] sobre [tema o producto]. Cada una con un comienzo que llame la atención, un cuerpo de 3 a 5 líneas y una invitación a comentar. Sin exceso de emojis.</div>
+  <div class="prompt"><span class="lbl">Hablar en público</span>Tengo que dar unas palabras de [3] minutos en [evento]. Escríbeme un discurso simple, con una anécdota al inicio, 2 ideas centrales y un cierre emotivo. Que suene natural para leer en voz alta.</div>
+  <p>Para tu currículum y entrevistas tienes un bono completo: <a href="#cv">Currículum y entrevistas con IA</a>.</p>
+
+  <div class="try"><h3>✅ Pruébalo (10 minutos)</h3>
+    <label class="check"><input type="checkbox">Le enseñé mi estilo con 3 textos míos.</label>
+    <label class="check"><input type="checkbox">Redacté con Claude un correo o mensaje real que tenía pendiente.</label>
+    <label class="check"><input type="checkbox">Guardé mis reglas de estilo en mi Proyecto.</label>
+    <button class="done-btn" data-done="4">Marcar Día 4 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 5 ================= -->
+<section class="page" id="p-dia-5" data-day="5">
+  <span class="eyebrow">Día 5 · 15 minutos</span>
+  <h1>Conecta tu día a día</h1>
+  <p class="lead">Hoy conoces los "conectores": la forma de que Claude trabaje con tu correo, tu calendario y tus archivos reales.</p>
+
+  <h2>Qué es un conector</h2>
+  <p>Hasta ahora, tú le copiabas información a Claude. Un conector le da permiso para <b>leer directamente</b> ciertas herramientas tuyas, como Google Drive, Gmail o Google Calendar. Así puedes pedirle: <i>"¿Qué reuniones tengo esta semana y qué tengo que preparar para cada una?"</i></p>
+  <div class="box warn"><b>Tú tienes el control.</b> Claude solo accede a lo que tú autorizas, y puedes quitar el permiso cuando quieras desde la configuración. Algunas conexiones están disponibles solo en planes pagos de Claude; la app te lo indica.</div>
+
+  <h2>Cómo activar uno</h2>
+  <ol>
+    <li>Ve a <b>Configuración</b> y busca la sección de <b>Conectores</b> (o "Integraciones").</li>
+    <li>Elige la herramienta, por ejemplo Google Drive, y toca "Conectar".</li>
+    <li>Se abrirá una ventana de Google para que des permiso. Revisa qué pide y acepta.</li>
+  </ol>
+
+  <h2>Si no quieres conectar nada todavía</h2>
+  <p>No pasa nada. Puedes lograr casi lo mismo <b>copiando y pegando</b>. Por ejemplo, copia tu lista de reuniones o tus correos sin responder y pégalos en Claude.</p>
+
+  <h2>Pedidos para tu día a día</h2>
+  <div class="prompt"><span class="lbl">Ordenar tu semana</span>Estas son mis tareas y compromisos de la semana: [pega o escribe la lista]. Ordénalos por día, marca lo urgente, y sugiéreme en qué horario hacer cada cosa para no terminar agotado. Deja espacio para descansar.</div>
+  <div class="prompt"><span class="lbl">Bandeja de correo al día</span>Te pego los correos que no respondí. Clasifícalos en: responder hoy, puede esperar, solo leer, borrar. Para los de "responder hoy", escríbeme un borrador corto de respuesta.</div>
+  <div class="prompt"><span class="lbl">Plan de comidas y compras</span>Somos [2] personas. Arma un menú simple para 5 días, económico y saludable, considerando que [preferencias o restricciones]. Al final, la lista de compras ordenada por sección del supermercado.</div>
+  <div class="prompt"><span class="lbl">Trámites</span>Tengo que hacer este trámite: [describe]. Explícame paso a paso qué necesito, qué documentos llevar y qué preguntas hacer. Si no estás seguro de algo que depende de mi país, dímelo.</div>
+
+  <div class="try"><h3>✅ Pruébalo (10 minutos)</h3>
+    <label class="check"><input type="checkbox">Revisé la sección de conectores en la configuración.</label>
+    <label class="check"><input type="checkbox">Usé Claude para ordenar mi semana o mi correo.</label>
+    <button class="done-btn" data-done="5">Marcar Día 5 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 6 ================= -->
+<section class="page" id="p-dia-6" data-day="6">
+  <span class="eyebrow">Día 6 · 15 minutos</span>
+  <h1>Que trabaje solo</h1>
+  <p class="lead">Hoy le enseñas a Claude las tareas que repites siempre, para que las haga igual cada vez, sin que tengas que explicarlas de nuevo.</p>
+
+  <h2>Tus "recetas"</h2>
+  <p>Piensa en las tareas que haces todas las semanas: el informe del lunes, responder las mismas preguntas de clientes, armar el presupuesto, el resumen de la reunión. Cada una puede volverse una <b>receta</b>: instrucciones fijas que Claude sigue paso a paso.</p>
+  <div class="prompt"><span class="lbl">Crear una receta</span>Quiero que me ayudes a convertir una tarea que repito en una receta fija. La tarea es: [describe la tarea, cada cuánto la haces y cómo queda el resultado final]. Hazme las preguntas que necesites (una por vez) y al final escríbeme unas instrucciones claras, paso a paso, que pueda guardar y usar siempre.</div>
+  <p>Cuando tengas la receta, guárdala en las instrucciones de un Proyecto (Día 2). Desde entonces, solo dices: <i>"Hagamos el informe de esta semana, aquí están los datos"</i>.</p>
+
+  <h2>Habilidades (Skills) y Claude en tu computadora</h2>
+  <p>Claude tiene funciones más avanzadas para quienes quieren ir más lejos:</p>
+  <ul>
+    <li><b>Skills (habilidades):</b> paquetes de instrucciones que Claude usa automáticamente cuando hacen falta, por ejemplo para que tus documentos de Word o tus planillas salgan siempre con tu formato.</li>
+    <li><b>Claude en la computadora:</b> en la app de escritorio, Claude puede ayudarte con archivos y carpetas de tu equipo, como ordenar documentos o armar un informe a partir de varios archivos.</li>
+  </ul>
+  <div class="box"><b>Para tener en cuenta:</b> estas funciones avanzadas cambian seguido y varias son parte de los planes pagos. No las necesitas para aprovechar este método: con Proyectos y recetas ya ahorras horas cada semana.</div>
+
+  <h2>Delegar objetivos, no órdenes</h2>
+  <p>El salto final es pedir un resultado en vez de un paso. Compara:</p>
+  <div class="ba"><div class="bad"><span>Orden</span>Escríbeme un correo para un cliente.</div><div class="good"><span>Objetivo</span>Quiero recuperar a 5 clientes que no me compran hace 6 meses. Proponme un plan con mensajes para cada etapa y dime qué hacer si no responden.</div></div>
+
+  <div class="try"><h3>✅ Pruébalo (10 minutos)</h3>
+    <label class="check"><input type="checkbox">Elegí una tarea que repito y la convertí en receta.</label>
+    <label class="check"><input type="checkbox">Guardé la receta en un Proyecto.</label>
+    <label class="check"><input type="checkbox">Le pedí un objetivo completo en vez de una orden suelta.</label>
+    <button class="done-btn" data-done="6">Marcar Día 6 como terminado</button>
+  </div>
+</section>
+
+<!-- ================= DÍA 7 ================= -->
+<section class="page" id="p-dia-7" data-day="7">
+  <span class="eyebrow">Día 7 · 15 minutos</span>
+  <h1>Convierte lo aprendido en ingresos</h1>
+  <p class="lead">Ya sabes usar Claude. Hoy decides para qué: cuidar tu trabajo, conseguir uno mejor, ofrecer un servicio o potenciar tu negocio.</p>
+
+  <h2>Elige tu camino</h2>
+  <div class="grid">
+    <div class="tile"><b>🛡️ Valorizar mi empleo</b><small>Ser quien resuelve rápido y propone ideas.</small></div>
+    <div class="tile"><b>📄 Conseguir un trabajo mejor</b><small>Currículum, LinkedIn y entrevistas.</small></div>
+    <div class="tile"><b>💼 Ofrecer un servicio</b><small>Cobrar por tareas que Claude te ayuda a hacer.</small></div>
+    <div class="tile"><b>🛍️ Vender más</b><small>Si ya tienes un negocio o emprendimiento.</small></div>
+  </div>
+
+  <h2>Tu plan de 7 días siguientes</h2>
+  <p>Pídele a Claude que te arme un plan a tu medida. Este pedido es el más importante del curso:</p>
+  <div class="prompt"><span class="lbl">Mi plan personal</span>Actúa como un asesor de carrera con experiencia ayudando a personas mayores de 40 a reinventarse. Mi situación: tengo [edad] años, trabajo/trabajé como [profesión], sé hacer bien [3 cosas], tengo [horas] por semana disponibles y mi objetivo es [conservar mi empleo / conseguir uno nuevo / ganar un ingreso extra de [monto] / vender más en mi negocio].
+
+1. Hazme hasta 5 preguntas para conocerme mejor (una por vez).
+2. Después proponme 3 caminos concretos usando inteligencia artificial, con pros y contras de cada uno.
+3. Cuando elija uno, dame un plan de 7 días con una tarea de 30 minutos por día.</div>
+
+  <h2>Ideas para empezar esta semana</h2>
+  <ul>
+    <li><b>En tu empleo:</b> ofrece a tu jefe resolver una tarea pendiente con IA (un informe, un manual, una planilla). Mostrar resultados vale más que cualquier certificado.</li>
+    <li><b>Buscando trabajo:</b> actualiza tu currículum con el bono <a href="#cv">Currículum y entrevistas</a> y postúlate a 3 avisos esta semana.</li>
+    <li><b>Ofreciendo servicios:</b> lee el bono <a href="#gana">Gana con IA</a>, elige un servicio y ofrécelo a 5 conocidos con negocio.</li>
+    <li><b>En tu negocio:</b> usa Claude para responder consultas, escribir publicaciones y armar promociones durante una semana, y mide la diferencia.</li>
+  </ul>
+  <div class="box"><b>Con honestidad:</b> la inteligencia artificial no hace magia ni genera dinero sola. Lo que hace es multiplicar lo que tú ya sabes. Tu experiencia más esta herramienta es una combinación que muy pocas personas de tu edad tienen hoy. Esa es tu ventaja.</div>
+
+  <div class="try"><h3>✅ Pruébalo (15 minutos)</h3>
+    <label class="check"><input type="checkbox">Elegí mi camino.</label>
+    <label class="check"><input type="checkbox">Usé el pedido "Mi plan personal" y respondí sus preguntas.</label>
+    <label class="check"><input type="checkbox">Anoté la primera tarea de mi plan en mi calendario.</label>
+    <button class="done-btn" data-done="7">🎉 Terminé los 7 días</button>
+  </div>
+</section>
+
+<!-- ================= INSTRUCCIONES MAESTRAS ================= -->
+<section class="page" id="p-instrucciones">
+  <span class="eyebrow">Tu kit</span>
+  <h1>Biblioteca de Instrucciones Maestras</h1>
+  <p class="lead">Textos listos para pegar en las instrucciones de tus Proyectos (Día 2) o al comienzo de una conversación. Cambian por completo cómo te responde Claude.</p>
+  <div class="prompt"><span class="lbl">Explícame fácil</span>Explícame todo con palabras simples, como si yo no supiera nada del tema. Usa ejemplos de la vida diaria. Si usas una palabra técnica, explícala entre paréntesis. Usa pasos numerados cuando sea un procedimiento.</div>
+  <div class="prompt"><span class="lbl">Respuestas cortas</span>Responde siempre en un máximo de 8 líneas. Primero la respuesta directa, después el detalle solo si es necesario. Si la respuesta necesita ser más larga, pregúntame antes.</div>
+  <div class="prompt"><span class="lbl">Tono profesional</span>Escribe con un tono profesional, cordial y seguro. Frases cortas, sin palabras rebuscadas ni exceso de adjetivos. Nada de emojis. Trata a la otra persona de "usted" salvo que yo indique lo contrario.</div>
+  <div class="prompt"><span class="lbl">Tono cercano</span>Escribe como una persona cálida y cercana, de "tú", con frases cortas y naturales, como si hablara por WhatsApp con alguien de confianza. Puedes usar un emoji ocasional.</div>
+  <div class="prompt"><span class="lbl">Pregunta antes de hacer</span>Antes de hacer una tarea larga o importante, hazme las preguntas que necesites para hacerla bien, de a una por vez. No supongas datos que no te di.</div>
+  <div class="prompt"><span class="lbl">Sé honesto</span>Si no estás seguro de algo, dilo claramente. Si un dato puede variar según el país o haber cambiado, avísame para que lo verifique. Prefiero un "no lo sé" a una respuesta inventada.</div>
+  <div class="prompt"><span class="lbl">Dame opciones</span>Cuando te pida textos, ideas o soluciones, dame 3 opciones distintas (una conservadora, una equilibrada y una audaz) y dime cuál recomiendas y por qué.</div>
+  <div class="prompt"><span class="lbl">Formato tabla</span>Cuando compares cosas o me des datos, preséntalos en una tabla sencilla. Al final, agrega una conclusión de 2 líneas.</div>
+  <div class="prompt"><span class="lbl">Revisor exigente</span>Actúa como un revisor exigente pero amable. Cuando te muestre algo que hice, dime primero qué está bien, después los 3 cambios más importantes que harías y finalmente una versión mejorada.</div>
+  <div class="prompt"><span class="lbl">Profesor paciente</span>Quiero aprender, no solo que lo hagas por mí. Explícame el razonamiento, hazme una pregunta al final para comprobar que entendí y no avances hasta que yo responda.</div>
+</section>
+
+<!-- ================= CONSTRUCTOR ================= -->
+<section class="page" id="p-constructor">
+  <span class="eyebrow">Tu kit · Herramienta</span>
+  <h1>Constructor de Proyectos</h1>
+  <p class="lead">Responde estas preguntas y te armamos las instrucciones de tu Proyecto, listas para copiar y pegar en Claude.</p>
+  <div class="box"><form class="form" id="cForm" onsubmit="return false">
+    <label for="c-nombre">1. ¿Para qué vas a usar este Proyecto?
+      <select id="c-uso"><option value="mi trabajo">Mi trabajo</option><option value="mi negocio">Mi negocio</option><option value="buscar empleo">Buscar empleo</option><option value="ofrecer servicios a clientes">Ofrecer servicios a clientes</option><option value="organizar mi vida personal">Organizar mi vida personal</option><option value="estudiar y aprender">Estudiar y aprender</option></select>
+    </label>
+    <label for="c-rol">2. ¿A qué te dedicas? <input id="c-rol" placeholder="Ej.: contadora independiente, vendedor de seguros, docente jubilado"></label>
+    <label for="c-tareas">3. ¿Qué tareas quieres que te ayude a hacer? <textarea id="c-tareas" placeholder="Ej.: responder correos de clientes, armar presupuestos, resumir normativa nueva"></textarea></label>
+    <label for="c-publico">4. ¿Para quién son los textos? <input id="c-publico" placeholder="Ej.: clientes pymes, mi jefe, padres de alumnos"></label>
+    <label for="c-tono">5. ¿Qué tono prefieres?
+      <select id="c-tono"><option>formal y respetuoso, de usted</option><option selected>profesional y cercano, de tú</option><option>cálido y simple, como por WhatsApp</option></select>
+    </label>
+    <label for="c-extra">6. Algo más que deba saber (opcional) <textarea id="c-extra" placeholder="Ej.: vivo en Chile, uso pesos chilenos, no me gustan los textos largos"></textarea></label>
+  </form></div>
+  <h2>Tus instrucciones</h2>
+  <div class="prompt" id="cOut"><span class="lbl">Pega esto en las instrucciones de tu Proyecto</span><span id="cText"></span></div>
+  <p>Cómo pegarlas: en Claude, abre <b>Proyectos</b>, crea uno nuevo y pega este texto en las instrucciones del proyecto. Repasa el <a href="#dia-2">Día 2</a> si lo necesitas.</p>
+</section>
+
+<!-- ================= ASISTENTES ================= -->
+<section class="page" id="p-asistentes">
+  <span class="eyebrow">Tu kit</span>
+  <h1>Pack de Asistentes</h1>
+  <p class="lead">Cinco asistentes ya configurados. Crea un Proyecto para cada uno y pega sus instrucciones.</p>
+  <h3>📄 Asistente de documentos</h3>
+  <div class="prompt"><span class="lbl">Instrucciones</span>Eres mi asistente de documentos. Cuando te comparta un archivo o texto: 1) dime en 2 líneas de qué trata, 2) resume lo importante en viñetas, 3) señala fechas, montos y obligaciones, 4) lista lo que yo debería hacer. Lenguaje simple. Si algo es ambiguo o legal, recomiéndame consultarlo con un profesional.</div>
+  <h3>✉️ Asistente de correos</h3>
+  <div class="prompt"><span class="lbl">Instrucciones</span>Eres mi asistente de correos. Cuando te pegue un correo recibido, dime en una línea qué me piden y proponme una respuesta breve en mi estilo: [describe tu estilo]. Si falta información para responder, pregúntame. Nunca prometas fechas o montos que yo no te haya dado.</div>
+  <h3>🗓️ Asistente de reuniones</h3>
+  <div class="prompt"><span class="lbl">Instrucciones</span>Eres mi asistente de reuniones. Antes de una reunión, con los datos que te dé, prepárame: objetivo, 3 temas clave, preguntas para hacer y posibles objeciones. Después de la reunión, con mis notas desordenadas, arma un resumen con decisiones, tareas, responsables y fechas, y un correo de seguimiento.</div>
+  <h3>🔎 Asistente de búsqueda de empleo</h3>
+  <div class="prompt"><span class="lbl">Instrucciones</span>Eres mi asistente de búsqueda de empleo. Mi perfil: [pega tu currículum o descríbelo]. Cuando te pegue un aviso de trabajo, dime qué tan compatible soy (del 1 al 10 y por qué), qué destacar de mi experiencia, una carta de presentación breve adaptada y 5 preguntas que probablemente me harán en la entrevista.</div>
+  <h3>🧭 Asistente de organización</h3>
+  <div class="prompt"><span class="lbl">Instrucciones</span>Eres mi asistente de organización personal. Cuando te cuente mis pendientes, ordénalos por urgencia e importancia, propón un plan realista para el día o la semana dejando tiempo de descanso, y al final pregúntame cómo me fue para ajustar el plan siguiente. Tono amable, sin culpas.</div>
+</section>
+
+<!-- ================= GANA CON IA ================= -->
+<section class="page" id="p-gana">
+  <span class="eyebrow">Bono</span>
+  <h1>Gana con IA</h1>
+  <p class="lead">Servicios que puedes ofrecer con lo que aprendiste, cómo ponerles precio y cómo conseguir tus primeros clientes.</p>
+  <div class="box warn">Ningún método garantiza ingresos. Lo que ganes depende de tu esfuerzo, tu experiencia y tu mercado. Aquí tienes ideas probadas y pasos concretos para empezar.</div>
+  <h2>10 servicios que puedes ofrecer</h2>
+  <ol>
+    <li><b>Textos para negocios locales:</b> descripciones de productos, publicaciones semanales, respuestas a reseñas.</li>
+    <li><b>Redacción de documentos:</b> cartas formales, reclamos, presentaciones, currículums para otros.</li>
+    <li><b>Resúmenes y actas:</b> resumir reuniones, informes o normativas para empresas y asociaciones.</li>
+    <li><b>Planillas y presupuestos:</b> ordenar gastos, armar planillas simples de control para comercios.</li>
+    <li><b>Traducciones de apoyo:</b> borradores en inglés o portugués revisados por ti (si manejas el idioma).</li>
+    <li><b>Contenido de tu especialidad:</b> guías, manuales o capacitaciones sobre lo que sabes hacer.</li>
+    <li><b>Asistente virtual por horas:</b> correo, agenda y documentos de profesionales independientes.</li>
+    <li><b>Atención al cliente:</b> respuestas modelo y preguntas frecuentes para pequeños negocios.</li>
+    <li><b>Clases de IA para tu generación:</b> enseñar a otras personas de tu edad lo que aprendiste aquí.</li>
+    <li><b>Consultoría de tu oficio:</b> tus años de experiencia, presentados como asesoría con ayuda de Claude.</li>
+  </ol>
+  <h2>Cómo ponerle precio</h2>
+  <ul>
+    <li><b>Por resultado, no por hora:</b> "10 publicaciones por mes" se vende mejor que "2 horas de trabajo".</li>
+    <li><b>Empieza con un paquete chico</b> que el cliente pueda probar sin riesgo, y después ofrece el mensual.</li>
+    <li><b>Investiga tu mercado:</b> pregúntale a Claude con este pedido:</li>
+  </ul>
+  <div class="prompt"><span class="lbl">Ponerle precio a tu servicio</span>Vivo en [ciudad, país]. Quiero ofrecer [servicio] a [tipo de cliente]. Ayúdame a definir 3 paquetes (básico, estándar y completo) con qué incluye cada uno y un rango de precio razonable para mi mercado. Aclárame qué datos debería verificar preguntando a posibles clientes.</div>
+  <h2>Tus primeros 3 clientes</h2>
+  <ol>
+    <li><b>Haz una muestra gratis</b> para un conocido con negocio, a cambio de un comentario sincero.</li>
+    <li><b>Escribe a 10 personas de tu entorno</b> que tengan un negocio o trabajen solas. Usa este mensaje:</li>
+  </ol>
+  <div class="prompt"><span class="lbl">Mensaje para ofrecer tu servicio</span>Escríbeme un mensaje corto y cálido para WhatsApp, dirigido a conocidos con negocio, contando que empecé a ofrecer [servicio] con ayuda de inteligencia artificial, que tengo [años] de experiencia en [área], y ofreciendo una primera prueba sin costo. Que no suene a vendedor insistente.</div>
+  <ol start="3"><li><b>Pide recomendaciones:</b> cuando un cliente esté contento, pregúntale a quién más le podría servir.</li></ol>
+</section>
+
+<!-- ================= CV ================= -->
+<section class="page" id="p-cv">
+  <span class="eyebrow">Bono</span>
+  <h1>Currículum y entrevistas con IA</h1>
+  <p class="lead">Tu experiencia es un valor. Estos pedidos te ayudan a mostrarla bien y a llegar seguro a la entrevista.</p>
+  <div class="prompt"><span class="lbl">Currículum renovado</span>Actúa como un especialista en selección de personal. Te paso mi currículum actual. Reescríbelo para que sea moderno y fácil de leer: resumen profesional de 3 líneas, logros concretos con números cuando sea posible, habilidades actualizadas (incluye que uso herramientas de inteligencia artificial). No inventes nada que yo no te haya dicho; pregúntame si falta información.
+
+[pega tu currículum]</div>
+  <div class="prompt"><span class="lbl">Adaptar el currículum a un aviso</span>Este es el aviso de trabajo: [pega el aviso]. Y este mi currículum: [pégalo]. Dime qué palabras clave del aviso faltan en mi currículum y ajústalo para este puesto sin inventar experiencia.</div>
+  <div class="prompt"><span class="lbl">Perfil de LinkedIn</span>Con mi currículum, escríbeme: un titular para LinkedIn de máximo 120 caracteres, una sección "Acerca de" de 5 líneas en primera persona y 3 ideas de publicaciones para mostrar mi experiencia.</div>
+  <div class="prompt"><span class="lbl">Ensayo de entrevista</span>Vamos a simular una entrevista para el puesto de [puesto] en [tipo de empresa]. Tú eres el entrevistador. Hazme una pregunta por vez, espera mi respuesta y dame una devolución breve: qué estuvo bien y cómo mejorarla. Incluye al menos una pregunta difícil sobre mi edad o sobre tecnología.</div>
+  <div class="prompt"><span class="lbl">Responder sobre la edad</span>Ayúdame a responder con seguridad si en una entrevista me dicen o insinúan que soy "demasiado grande" para el puesto o que "esto es muy tecnológico". Dame 3 respuestas posibles, positivas y con ejemplos de cómo uso inteligencia artificial.</div>
+</section>
+
+<!-- ================= ANTES/DESPUÉS ================= -->
+<section class="page" id="p-antes-despues">
+  <span class="eyebrow">Bono</span>
+  <h1>Ejemplos Antes/Después</h1>
+  <p class="lead">El mismo pedido, flojo y profesional. Mira la diferencia y aplícala a lo tuyo.</p>
+  <h3>Un correo</h3><div class="ba"><div class="bad"><span>Antes</span>Escribe un correo pidiendo un aumento.</div><div class="good"><span>Después</span>Actúa como asesor laboral. Trabajo hace 6 años como administrativa en una pyme, asumí tareas de una compañera que se fue y no tuve aumento en 2 años. Escríbeme un correo formal y respetuoso a mi jefe pidiendo una reunión para revisar mi salario, mencionando esos logros. Máximo 120 palabras.</div></div>
+  <h3>Una receta</h3><div class="ba"><div class="bad"><span>Antes</span>Dame una receta.</div><div class="good"><span>Después</span>Tengo en la heladera pollo, zapallo, cebolla y arroz. Somos 2, uno es diabético. Dame una receta fácil de menos de 40 minutos con los pasos numerados.</div></div>
+  <h3>Una publicación</h3><div class="ba"><div class="bad"><span>Antes</span>Haz un post para mi panadería.</div><div class="good"><span>Después</span>Tengo una panadería de barrio con 20 años. Escribe una publicación para Facebook anunciando que ahora hacemos pan sin TACC los sábados. Tono familiar, menciona nuestra historia, termina invitando a reservar por WhatsApp.</div></div>
+  <h3>Entender algo</h3><div class="ba"><div class="bad"><span>Antes</span>¿Qué es la inflación?</div><div class="good"><span>Después</span>Explícame qué es la inflación con un ejemplo de compras del supermercado, en 5 líneas, y dime 3 cosas prácticas que una persona jubilada puede hacer para cuidar su dinero. Aclárame que no es asesoramiento financiero.</div></div>
+  <h3>Un regalo</h3><div class="ba"><div class="bad"><span>Antes</span>Ideas de regalo.</div><div class="good"><span>Después</span>Mi nieta cumple 15, le gusta dibujar y la música coreana. Dame 5 ideas de regalo de hasta [monto] y una frase linda para la tarjeta.</div></div>
+  <h3>Un reclamo</h3><div class="ba"><div class="bad"><span>Antes</span>Quiero reclamar a la empresa de internet.</div><div class="good"><span>Después</span>Hace 10 días no tengo internet y la empresa no resuelve. Tengo 3 números de reclamo. Escríbeme un reclamo formal que pida solución en 48 horas y el descuento de los días sin servicio, y dime a qué organismo de defensa del consumidor puedo recurrir en [país].</div></div>
+</section>
+
+<!-- ================= PROFESIONES ================= -->
+<section class="page" id="p-profesiones">
+  <span class="eyebrow">Bono</span>
+  <h1>Anexo por profesiones</h1>
+  <p class="lead">Elige tu oficio y copia los pedidos. Completa los corchetes con tus datos.</p>
+  <div id="profs"></div>
+</section>
+
+<!-- ================= CANDADOS ================= -->
+<section class="page" id="p-tutor">
+  <span class="eyebrow">Más herramientas</span>
+  <div class="box lock"><span class="pill">🔒 No incluido en tu compra</span>
+    <h1>Tutor Personal IA</h1>
+    <p class="lead">Tu acompañamiento uno a uno, disponible las 24 horas. Un Proyecto de Claude ya configurado como tutor paciente que conoce este método, te pregunta cómo vas, te destraba cuando no entiendes algo y te propone el siguiente paso.</p>
+    <ul><li>Instrucciones del tutor listas para pegar</li><li>Plan de 30 días de práctica guiada</li><li>Guía para pedirle ayuda cuando te trabas</li></ul>
+    <a class="unlock" data-buy="tutor" href="#">Desbloquear por <span data-price="tutor"></span></a>
+  </div>
+</section>
+<section class="page" id="p-plantillas">
+  <span class="eyebrow">Más herramientas</span>
+  <div class="box lock"><span class="pill">🔒 No incluido en tu compra</span>
+    <h1>50 Plantillas Listas</h1>
+    <p class="lead">Documentos que Claude completa por ti con tus datos: cartas formales, reclamos, presupuestos, recibos, actas, contratos simples, avisos y más. Eliges, completas 3 datos y listo.</p>
+    <a class="unlock" data-buy="plantillas" href="#">Desbloquear por <span data-price="plantillas"></span></a>
+  </div>
+</section>
+<section class="page" id="p-celular">
+  <span class="eyebrow">Más herramientas</span>
+  <div class="box lock"><span class="pill">🔒 No incluido en tu compra</span>
+    <h1>Claude en tu Celular</h1>
+    <p class="lead">Guía paso a paso para usar Claude desde el teléfono: hablarle con la voz en vez de escribir, sacarle fotos a papeles, usarlo en el supermercado, en el médico o de viaje.</p>
+    <a class="unlock" data-buy="celular" href="#">Desbloquear por <span data-price="celular"></span></a>
+  </div>
+</section>
+<section class="page" id="p-servicios">
+  <span class="eyebrow">Más herramientas</span>
+  <div class="box lock"><span class="pill">🔒 No incluido en tu compra</span>
+    <h1>Tu Primer Servicio con IA</h1>
+    <p class="lead">El sistema completo para pasar de la idea a tu primer cliente pago en 30 días: elección del servicio, propuestas listas, mensajes de prospección, cómo cobrar y cómo entregar.</p>
+    <a class="unlock" data-buy="servicios" href="#">Desbloquear por <span data-price="servicios"></span></a>
+  </div>
+</section>
+
+<!-- ================= SOPORTE ================= -->
+<section class="page" id="p-soporte">
+  <span class="eyebrow">Ayuda</span>
+  <h1>Soporte y preguntas</h1>
+  <h3>Perdí el acceso a este portal</h3><p>Busca en tu correo el mensaje de Hotmart con el asunto de tu compra (revisa también "Spam" o "Promociones"). Ahí está el PDF con tu enlace de acceso. Guarda este portal en tus favoritos.</p>
+  <h3>Mi avance no aparece</h3><p>Tu avance se guarda en el navegador de este dispositivo. Si entras desde otro celular o computadora, empezará en cero, pero el contenido es el mismo.</p>
+  <h3>Claude se ve distinto a lo que dice la guía</h3><p>Claude actualiza su aplicación seguido. Si no encuentras un botón, pregúntale directamente a Claude: <i>"¿Dónde encuentro la opción de Proyectos en tu aplicación?"</i></p>
+  <h3>Quiero el reembolso</h3><p>Tienes 7 días de garantía desde la compra. Lo pides directamente desde tu cuenta de Hotmart, en "Mis compras".</p>
+  <h3>Otra consulta</h3><p>Escríbenos a <b>PEGA-AQUI-TU-CORREO-DE-SOPORTE</b>. Respondemos por correo en días hábiles.</p>
+</section>
+
+<div class="pager" id="pager"><button id="prevBtn">← Anterior</button><button id="nextBtn">Siguiente →</button></div>
+</article>
+</main>
+</div>
+
+<script>
+/* ===== CONFIGURACIÓN: links de Hotmart de los productos con candado ===== */
+var OFERTAS = {
+  tutor:      { precio: "US$ 9,99",  checkout: "PEGA-AQUI-CHECKOUT-TUTOR" },
+  plantillas: { precio: "US$ 9,99",  checkout: "PEGA-AQUI-CHECKOUT-PLANTILLAS" },
+  celular:    { precio: "US$ 9,99",  checkout: "PEGA-AQUI-CHECKOUT-CELULAR" },
+  servicios:  { precio: "US$ 34,90", checkout: "PEGA-AQUI-CHECKOUT-SERVICIOS" }
+};
+/* ======================================================================= */
+var PROFS=[
+ ["🧮","Contadores",["Explícale a un cliente sin conocimientos contables, en un mensaje de WhatsApp de 6 líneas, por qué debe pagar [impuesto] antes del [fecha] y qué pasa si no lo hace.","Con estos movimientos bancarios [pega], arma una tabla de conciliación y marca los movimientos que no coinciden con el libro.","Redacta una circular para mis clientes explicando el cambio de [normativa] en lenguaje simple, con 3 acciones que deben tomar."]],
+ ["🛍️","Comerciantes",["Escribe 10 respuestas modelo para las preguntas que más me hacen los clientes: [lista de preguntas]. Tono amable y corto.","Tengo este stock que no se vende: [lista]. Proponme 3 promociones para moverlo sin perder plata y el texto para anunciarlas.","Ayúdame a armar una planilla simple para controlar ventas diarias, gastos y ganancia del mes. Explícame cómo usarla."]],
+ ["🍎","Docentes",["Planifica una clase de 40 minutos sobre [tema] para alumnos de [edad], con inicio motivador, actividad en grupo y cierre.","Crea una evaluación de 10 preguntas sobre [tema] con distintos niveles de dificultad y su clave de corrección.","Escribe una nota para las familias sobre [situación] en tono cordial y claro."]],
+ ["⚖️","Abogados",["Resume este fallo [pega] en: hechos, decisión, fundamentos principales y cómo podría aplicarse a un caso de [tipo].","Redacta un borrador de carta documento por [motivo] con estos datos: [datos]. Señala lo que debo revisar.","Explícale a mi cliente, en lenguaje simple, los pasos y plazos aproximados de un proceso de [tipo] en [país], aclarando lo que puede variar."]],
+ ["🗂️","Administración",["Convierte estas notas desordenadas de un proceso [pega] en un instructivo paso a paso para un empleado nuevo.","Redacta un correo a proveedores informando un cambio de [procedimiento / fecha de pago] de manera clara y cordial.","Diseña una planilla para controlar vencimientos de pagos con alertas por fecha."]],
+ ["🩺","Salud",["Ordena estas notas de consulta [pega, sin datos personales del paciente] en un formato claro: motivo, observaciones, indicaciones y próximos pasos.","Escribe indicaciones para un paciente sobre [cuidado] en lenguaje muy simple, con letra grande y pasos numerados.","Resume este artículo científico [pega] en 10 líneas con conclusiones y limitaciones del estudio."]],
+ ["💼","Dueños de negocio",["Analiza estos números de los últimos 3 meses [pega] y dime qué productos me dejan más ganancia y dónde estoy perdiendo.","Ayúdame a armar un plan de 90 días para crecer [objetivo], con metas mensuales y acciones semanales.","Prepara una reunión con mi equipo para comunicar [cambio], anticipando dudas y resistencias."]],
+ ["🏠","Ventas e inmobiliaria",["Escribe la descripción de esta propiedad [datos] destacando beneficios para una familia, en 120 palabras, sin exagerar.","Crea una secuencia de 3 mensajes de seguimiento para un cliente que vio una propiedad y no respondió.","Prepárame respuestas a las 5 objeciones más comunes de un comprador de [producto] con argumentos honestos."]],
+ ["📐","Ingenieros y técnicos",["Redacta un informe técnico a partir de estas notas de visita [pega], con observaciones, riesgos y recomendaciones.","Arma un presupuesto detallado para [trabajo] con materiales, mano de obra y plazos, en formato tabla.","Explícale a un cliente sin conocimientos técnicos por qué conviene [solución] en lugar de [alternativa]."]],
+ ["🤝","Recursos humanos",["Escribe un aviso de búsqueda para [puesto] claro e inclusivo, sin requisitos de edad innecesarios.","Arma una guía de entrevista con 8 preguntas por competencias para [puesto] y qué buscar en cada respuesta.","Redacta un comunicado interno sobre [novedad] que sea claro y cuide el clima del equipo."]],
+ ["📊","Consultores",["Estructura este problema de un cliente [describe] en: situación, complicación, pregunta clave y 3 hipótesis.","Convierte estos hallazgos [pega] en un resumen ejecutivo de una página con recomendaciones priorizadas.","Escribe una propuesta comercial para [servicio] con alcance, entregables, plazos y honorarios de [monto]."]],
+ ["🌱","Jubilados y segunda carrera",["Tengo [años] de experiencia en [oficio]. Ayúdame a descubrir 5 formas de convertir lo que sé en un ingreso, con lo que necesitaría para empezar cada una.","Ayúdame a escribir una guía corta sobre [lo que sé hacer] para vender o regalar como muestra de mi conocimiento.","Prepara un mensaje para ofrecer mis servicios de [actividad] a mi círculo, contando mi experiencia con orgullo y sin vergüenza."]]
+];
+!function(){
+  var KEY="ctpt-progreso", done={};
+  try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+  var order=["inicio","dia-1","dia-2","dia-3","dia-4","dia-5","dia-6","dia-7","instrucciones","constructor","asistentes","gana","cv","antes-despues","profesiones","tutor","plantillas","celular","servicios","soporte"];
+
+  // profesiones
+  var pc=document.getElementById("profs");
+  PROFS.forEach(function(p){var h='<h2>'+p[0]+' '+p[1]+'</h2>';p[2].forEach(function(t,i){h+='<div class="prompt"><span class="lbl">Pedido '+(i+1)+'</span>'+t+'</div>'});pc.insertAdjacentHTML("beforeend",h)});
+
+  // tiles inicio
+  var names=["Pierde el miedo","Que te conozca","Adiós al papeleo","Escribe como profesional","Conecta tu día a día","Que trabaje solo","Convierte lo aprendido en ingresos"];
+  var tl=document.getElementById("tiles");
+  names.forEach(function(n,i){var b=document.createElement("button");b.className="tile";b.dataset.go="dia-"+(i+1);b.innerHTML='<span class="n">DÍA '+(i+1)+'</span><b>'+n+'</b><small>15 minutos</small>';tl.appendChild(b)});
+
+  // copiar
+  document.querySelectorAll(".prompt").forEach(function(p){
+    if(p.id==="cOut")return addCopy(p,function(){return document.getElementById("cText").textContent});
+    addCopy(p,function(){var c=p.cloneNode(true);c.querySelectorAll(".lbl,.copy").forEach(function(x){x.remove()});return c.textContent.trim()});
+  });
+  function addCopy(p,get){var b=document.createElement("button");b.className="copy";b.type="button";b.textContent="Copiar";p.insertBefore(b,p.firstChild);
+    b.addEventListener("click",function(){var t=get();function ok(){b.textContent="¡Copiado!";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}})}
+  function fallback(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+
+  // constructor
+  function build(){var v=function(id){return (document.getElementById(id).value||"").trim()};
+    var rol=v("c-rol")||"[tu actividad]",tareas=v("c-tareas")||"[tus tareas]",pub=v("c-publico")||"[tu público]",extra=v("c-extra");
+    var t="En este proyecto me ayudas con "+v("c-uso")+". Me dedico a: "+rol+".\n\nLas tareas en las que más te voy a necesitar son: "+tareas+".\n\nLos textos que prepares son para: "+pub+". Usa un tono "+v("c-tono")+", con frases cortas y claras.\n\nReglas:\n- Explícame todo con palabras simples y pasos numerados.\n- Antes de una tarea larga, hazme las preguntas que necesites, de a una.\n- No inventes datos; si no estás seguro, dímelo.\n- Cuando me des un texto, ofréceme ajustarlo (más corto, más formal, otra versión)."+(extra?"\n\nTen en cuenta además: "+extra+".":"");
+    document.getElementById("cText").textContent=t}
+  document.getElementById("cForm").addEventListener("input",build);build();
+
+  // candados
+  Object.keys(OFERTAS).forEach(function(k){var o=OFERTAS[k];
+    document.querySelectorAll('[data-price="'+k+'"]').forEach(function(e){e.textContent=o.precio});
+    document.querySelectorAll('[data-buy="'+k+'"]').forEach(function(a){if(o.checkout.indexOf("http")===0){a.href=o.checkout;a.target="_blank";a.rel="noopener"}else{a.addEventListener("click",function(e){e.preventDefault();a.textContent="Link pendiente (configurar OFERTAS)"})}})});
+
+  // navegación
+  function show(id){if(order.indexOf(id)<0)id="inicio";
+    document.querySelectorAll("section.page").forEach(function(s){s.classList.toggle("on",s.id==="p-"+id)});
+    document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.dataset.p===id)});
+    var i=order.indexOf(id);document.getElementById("prevBtn").style.visibility=i>0?"visible":"hidden";document.getElementById("nextBtn").style.visibility=i<order.length-1?"visible":"hidden";
+    document.getElementById("side").classList.remove("open");window.scrollTo(0,0)}
+  function cur(){return (location.hash||"#inicio").slice(1)}
+  window.addEventListener("hashchange",function(){show(cur())});
+  document.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-go]");if(g){location.hash=g.dataset.go}});
+  document.getElementById("prevBtn").onclick=function(){var i=order.indexOf(cur());if(i>0)location.hash=order[i-1]};
+  document.getElementById("nextBtn").onclick=function(){var i=order.indexOf(cur());if(i<order.length-1)location.hash=order[i+1]};
+  document.getElementById("menuBtn").onclick=function(){document.getElementById("side").classList.toggle("open")};
+
+  // progreso
+  function paint(){var n=0;for(var d=1;d<=7;d++){var on=!!done[d];if(on)n++;
+      var a=document.querySelector('#nav a[data-p="dia-'+d+'"]');if(a)a.classList.toggle("done",on);
+      var t=document.querySelector('.tile[data-go="dia-'+d+'"]');if(t)t.classList.toggle("ok",on);
+      var b=document.querySelector('[data-done="'+d+'"]');if(b){b.classList.toggle("is",on);b.textContent=on?"✓ Día "+d+" terminado":(d===7?"🎉 Terminé los 7 días":"Marcar Día "+d+" como terminado")}}
+    document.getElementById("progTxt").textContent="Tu avance: "+n+" de 7 días";document.getElementById("progBar").style.width=(n/7*100)+"%"}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-done]");if(!b)return;var d=b.dataset.done;done[d]=!done[d];save();paint();
+    if(done[d]&&d<7)setTimeout(function(){location.hash="dia-"+(+d+1)},600)});
+  paint();
+
+  // tema y tamaño
+  var root=document.documentElement,pref={};try{pref=JSON.parse(localStorage.getItem("ctpt-pref")||"{}")||{}}catch(e){}
+  function applyPref(){if(pref.light)root.setAttribute("data-theme","light");else root.removeAttribute("data-theme");
+    document.body.style.fontSize=pref.big?"21px":"";document.getElementById("themeBtn").textContent=pref.light?"🌙 Modo oscuro":"☀️ Modo claro";document.getElementById("sizeBtn").textContent=pref.big?"A− Letra normal":"A+ Letra más grande"}
+  function sp(){try{localStorage.setItem("ctpt-pref",JSON.stringify(pref))}catch(e){}}
+  document.getElementById("themeBtn").onclick=function(){pref.light=!pref.light;sp();applyPref()};
+  document.getElementById("sizeBtn").onclick=function(){pref.big=!pref.big;sp();applyPref()};
+  applyPref();show(cur());
+}();
+</script>
+</body>
+</html>
