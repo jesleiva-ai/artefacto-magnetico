@@ -44,7 +44,18 @@ ul.l li{display:flex;gap:10px}
     <div class="pn">US$ 34,90</div>
     <div class="micro">Pago único · Se suma a tu compra con un clic · Garantía de 7 días</div>
     <!-- ===== PEGA AQUÍ EL CÓDIGO DEL WIDGET DEL EMBUDO DE HOTMART ===== -->
-    <div id="hotmart-widget"><p style="color:var(--fuchsia-l);font-weight:800">PEGA-AQUI-EL-WIDGET-DE-HOTMART</p></div>
+    <div id="hotmart-widget">
+<!-- HOTMART - Sales Funnel Widget -->
+<!--- sales funnel container --->
+<div id="hotmart-sales-funnel"></div>
+
+<!--- script load and setup --->
+<script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+<script>
+checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+</script>
+<!-- HOTMART - Sales Funnel Widget -->
+    </div>
     <!-- ================================================================ -->
   </div>
   <p class="disc" style="color:var(--dim);font-size:.8rem;text-align:center">Los resultados dependen del esfuerzo y la situación de cada persona. Tu compra anterior ya es tuya: esto es un agregado opcional.</p>
