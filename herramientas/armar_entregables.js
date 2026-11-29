@@ -44,7 +44,7 @@ ol{margin:4mm 0 8mm 8mm}li{margin-bottom:3mm}
 <li><b>Guarda el portal en tus favoritos</b> o agrégalo a la pantalla de inicio de tu celular.</li>
 <li>Empieza por "Empieza aquí" y haz un día por vez.</li>
 </ol></div>
-<p style="margin-top:8mm">¿Necesitas ayuda? Escríbenos a <b>PEGA-AQUI-TU-CORREO-DE-SOPORTE</b>. Tienes 7 días de garantía: el reembolso se pide desde tu cuenta de Hotmart.</p>
+<p style="margin-top:8mm">¿Necesitas ayuda? Escríbenos a <b>jesicanoelialeiva@gmail.com</b>. Tienes 7 días de garantía: el reembolso se pide desde tu cuenta de Hotmart.</p>
 <div class="foot">Claude es una marca de Anthropic. Este producto no está afiliado ni respaldado por Anthropic.</div></section>
 </body></html>`;
 
