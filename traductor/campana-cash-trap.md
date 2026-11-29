@@ -27,7 +27,7 @@ Reglas de después: mirar al mediodía del día 3 (¿vendió algo en 48 h?). Dec
 - **Título:** ¿Qué quiso decir con ese mensaje?
 
 ### 2 · Video horizontal 16:9 — demo explicativa
-- **Formato:** grabación de pantalla + voz en off (40–60 s).
+- **Formato:** animación de chat con texto en pantalla, 31 s (`anuncios/ad2-horizontal-16x9-3-traducciones.mp4`). Sin voz: se entiende con el sonido apagado.
 - **Guion:** «Tres mensajes que recibimos todas, traducidos.» 1) «Me encantó la cena, ¿repetimos el jueves a las 8?» → 🟢 propone día y hora. 2) «Buen día, qué calor, ¿viste el partido?» todos los días sin plan → 🟡 entretenimiento, no inversión. 3) «Ey, hace rato no hablamos, estuve a full» → 🔴 vuelve sin explicar ni proponer. «El Traductor te enseña a leer hechos, no sensaciones.»
 - **Texto principal:** Ritmo, iniciativa y evasión. Las 3 señales que dicen más que cualquier “te extraño”. Pruébalo por 9.99 USD/mes con garantía de 7 días.
 - **Título:** Lee hechos, no sensaciones
