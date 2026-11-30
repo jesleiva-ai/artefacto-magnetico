@@ -26,7 +26,7 @@ Reglas de después: mirar al mediodía del día 3 (¿vendió algo en 48 h?). Dec
 
 ### 1 · Reel vertical 9:16 — UGC «se lo pegué al traductor»
 - **Gancho (0–2 s, texto en pantalla):** «Me escribió “cuando pueda te aviso” 🙃»
-- **Guion (15–20 s):** Mujer en el sofá mira el celular, frunce el ceño → «Antes le mandaba captura a tres amigas. Ahora lo pego acá» → pantalla con la traducción 🟡 «Plan abierto, sin fecha. No es un sí» → «Y hasta me dice qué responder» → «Dale, avísame cuando tengas fecha.» → cierre: «Traductor de Mensajes. 9.99 al mes. Link abajo.»
+- **Guion (15–20 s):** Mujer en el sofá mira el celular, frunce el ceño → tarjeta 🟡 «Traducción: plan abierto, sin fecha» → tarjeta «Le respondí: “Dale, avísame cuando tengas fecha.”» → cierre: «Kit Traductor de Mensajes · 9 USD · pago único». (Generado con Higgsfield, `anuncios/ad1-reel-9x16-ugc.mp4`, 12,5 s.)
 - **Texto principal:** Deja de releer el chat diez veces. Pegas la conversación y en segundos sabes si es interés real 🟢, ambiguo 🟡 o evasión 🔴… y qué responder sin sonar intensa. Incluye 5 guías descargables. 9 USD, pago único.
 - **Título:** ¿Qué quiso decir con ese mensaje?
 
@@ -43,16 +43,16 @@ Reglas de después: mirar al mediodía del día 3 (¿vendió algo en 48 h?). Dec
 - **Título:** ¿Qué significa su “jaja”?
 
 ### 4 · Placa estática de venta directa (1:1 y 4:5)
-- **Imagen:** la portada del kit (`kit.webp`) + franja «Traductor con IA + 5 guías · 9 USD».
-- **Texto principal:** Tu experta de bolsillo para entender sus mensajes 💬 Incluye: Traductor con IA, La tabla de las 3 señales, 15 conversaciones traducidas, 12 mensajes listos para copiar, Checklist de la primera cita y Cómo dejar de releer el chat. Todo por 9 USD.
-- **Título:** Kit Traductor de Mensajes · 9.99 USD
+- **Imagen:** la portada del kit (`kit.webp`) + franja «Las 5 guías para leer sus mensajes · 9 USD».
+- **Texto principal:** Las 5 guías para entender sus mensajes 💬 Incluye: La tabla de las 3 señales, 15 conversaciones traducidas, 12 mensajes listos para copiar, Checklist de la primera cita y Cómo dejar de releer el chat. Todo por 9 USD.
+- **Título:** Kit Traductor de Mensajes · 9 USD
 
 ### 5 · Carrusel tutorial (5 tarjetas 1:1)
 1. «¿Le intereso o no? Mídelo en 2 minutos 👉»
 2. «Señal 1 · RITMO: ¿responde parejo o desaparece días?»
 3. «Señal 2 · INICIATIVA: ¿propone planes con día y hora?»
 4. «Señal 3 · EVASIÓN: ¿“un día de estos”, cambia de tema, vuelve sin explicar?»
-5. «Total = Ritmo + Iniciativa − Evasión. La tabla completa y tu traductor con IA → 9 USD»
+5. «Total = Ritmo + Iniciativa − Evasión. La tabla completa + 4 guías más → 9 USD · pago único»
 - **Texto principal:** Guarda este carrusel. Y si quieres que alguien lea el chat contigo, el Traductor de Mensajes lo hace en segundos.
 - **Título:** La tabla de las 3 señales
 
