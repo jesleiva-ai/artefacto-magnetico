@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit Traductor de Mensajes</title>
+<meta name="description" content="5 guías para leer sus mensajes con hechos: interés real, ambigüedad o evasión, y qué responder sin sonar intensa. 9 USD, pago único.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* ===== CONFIGURACIÓN: completa estos dos valores ===== */
+  window.CHECKOUT_URL = "https://pay.hotmart.com/J108657085C";  // checkout de Hotmart: Kit Traductor de Mensajes, 9 USD pago único
+  window.PIXEL_ID     = "2284667785658571";                                   // ID del píxel de Meta (vacío = no carga)
+</script>
+<script>
+  if (window.PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.PIXEL_ID); fbq('track', 'PageView'); fbq('track', 'ViewContent', {content_name:'Traductor de Mensajes', value:9, currency:'USD'});
+  }
+</script>
+<style>
+:root{
+  --bg:#f7e4e3; --bg2:#fbefee; --paper:#fffaf6; --wine:#6b0f24; --wine2:#8c1c36; --rose:#e9b8bd; --rose2:#f3d3d5;
+  --ink:#2a1218; --muted:#7a5a60; --line:rgba(107,15,36,.15);
+  --green:#2f8f5b; --yellow:#c99212; --red:#c0283c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;color:var(--wine);font-weight:400;line-height:1.1}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wine2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;padding:18px 30px;border-radius:999px;box-shadow:0 10px 28px rgba(107,15,36,.28);transition:transform .15s,background .15s;cursor:pointer;border:0}
+.btn:hover{background:var(--wine2);transform:translateY(-2px)}
+.btn small{font-weight:500;opacity:.8}
+.fine{font-size:.82rem;color:var(--muted);margin-top:12px}
+
+/* topbar */
+.top{background:var(--wine);color:#fff;text-align:center;font-size:.82rem;padding:9px 16px;font-weight:500}
+.top b{color:var(--rose)}
+
+/* hero */
+.hero{padding:56px 0 64px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,3.9rem);margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--wine2)}
+.hero p.lead{font-size:1.14rem;color:var(--muted);max-width:34em;margin-bottom:26px}
+.ticks{list-style:none;margin:0 0 28px;display:grid;gap:8px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li:before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--wine);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2l-3.5-3.5L4 14.2 9 19.2 20 8.2 18.6 6.8z'/%3E%3C/svg%3E") center/14px no-repeat, linear-gradient(#000,#000);-webkit-mask-composite:xor;mask-composite:exclude}
+
+/* phone */
+.phone{width:min(330px,100%);margin:0 auto;background:#1b0a0f;border-radius:44px;padding:12px;box-shadow:0 30px 60px rgba(107,15,36,.25)}
+.screen{background:var(--paper);border-radius:34px;overflow:hidden}
+.phead{background:var(--rose2);padding:18px 16px 12px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem}
+.av{width:32px;height:32px;border-radius:50%;background:var(--rose)}
+.chat{padding:16px 14px 18px;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+.b{max-width:80%;padding:10px 14px;border-radius:18px;line-height:1.35}
+.b.me{align-self:flex-end;background:var(--wine);color:#fff;border-bottom-right-radius:6px}
+.b.him{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.tr{background:#fff6e0;border:1px dashed var(--yellow);border-radius:14px;padding:12px 14px;font-size:.84rem}
+.tr b{display:block;color:var(--yellow);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tr.reply{background:#f0f8f3;border-color:var(--green)}
+.tr.reply b{color:var(--green)}
+
+/* pain */
+.pain{background:var(--paper)}
+.pain h2,.center h2{font-size:clamp(1.9rem,4vw,2.8rem);text-align:center;margin-bottom:14px}
+.sub{text-align:center;color:var(--muted);max-width:40em;margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card q{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--wine);quotes:"“" "”"}
+.card p{color:var(--muted);margin-top:6px;font-size:.95rem}
+.turn{text-align:center;margin-top:36px;font-size:1.15rem}
+.turn b{color:var(--wine)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--paper);border-radius:22px;padding:26px;border:1px solid var(--line)}
+.num{width:42px;height:42px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:14px}
+.step h3{font-size:1.45rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* examples */
+.ex{background:var(--paper)}
+.exgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exc{border-radius:20px;border:1px solid var(--line);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.exh{padding:12px 18px;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%}
+.g .exh{background:#e8f4ed;color:var(--green)} .g .dot{background:var(--green)}
+.y .exh{background:#fbf1d9;color:var(--yellow)} .y .dot{background:var(--yellow)}
+.r .exh{background:#f8e1e4;color:var(--red)} .r .dot{background:var(--red)}
+.exb{padding:18px;display:flex;flex-direction:column;gap:10px;font-size:.92rem;flex:1}
+.msg{background:var(--bg2);padding:10px 14px;border-radius:14px;border-bottom-left-radius:4px}
+.means{color:var(--muted)}
+.means b{color:var(--ink)}
+.send{margin-top:auto;border-top:1px dashed var(--line);padding-top:12px}
+.send b{color:var(--wine)}
+.note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:18px}
+
+/* kit */
+.kit .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kit img{width:100%;border-radius:24px;box-shadow:0 24px 50px rgba(107,15,36,.18)}
+.items{list-style:none;display:grid;gap:12px;margin-top:22px}
+.items li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}
+.ic{flex:0 0 38px;height:38px;border-radius:12px;background:var(--rose2);display:grid;place-items:center;font-size:1.1rem}
+.items b{display:block;color:var(--wine)}
+.items span{font-size:.9rem;color:var(--muted)}
+.items li.main{background:var(--wine);color:#fff;border:0}
+.items li.main b{color:#fff} .items li.main span{color:var(--rose2)} .items li.main .ic{background:rgba(255,255,255,.15)}
+
+/* fit */
+.fit{background:var(--paper)}
+.fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fitc{border-radius:20px;padding:26px;border:1px solid var(--line)}
+.fitc.yes{background:#f0f8f3} .fitc.no{background:var(--bg2)}
+.fitc h3{font-size:1.4rem;margin-bottom:12px}
+.fitc ul{padding-left:20px;display:grid;gap:8px}
+
+/* offer */
+.offer{text-align:center}
+.box{max-width:560px;margin:0 auto;background:var(--paper);border:2px solid var(--wine);border-radius:28px;padding:36px 26px;box-shadow:0 24px 50px rgba(107,15,36,.15)}
+.box h2{font-size:2.1rem;margin-bottom:6px}
+.price{font-family:'DM Serif Display',serif;color:var(--wine);font-size:4.2rem;line-height:1;margin:18px 0 4px}
+.price small{font-size:1.2rem;color:var(--muted);font-family:Inter,sans-serif}
+.perday{color:var(--muted);margin-bottom:22px}
+.box ul{list-style:none;text-align:left;display:grid;gap:8px;margin:0 auto 26px;max-width:380px}
+.box li:before{content:"✓ ";color:var(--green);font-weight:800}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:18px;font-size:.82rem;color:var(--muted)}
+.guar{display:flex;gap:16px;align-items:center;max-width:560px;margin:26px auto 0;text-align:left;background:var(--bg2);border-radius:20px;padding:18px 20px}
+.seal{flex:0 0 64px;height:64px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1;text-align:center}
+.seal small{display:block;font-family:Inter;font-size:.55rem;letter-spacing:.08em}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--wine);font-size:1.3rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+
+.final{background:var(--wine);color:#fff;text-align:center}
+.final h2{color:#fff;font-size:clamp(2rem,4.5vw,3rem);margin-bottom:14px}
+.final p{color:var(--rose2);max-width:36em;margin:0 auto 28px}
+.final .btn{background:#fff;color:var(--wine)}
+.final .fine{color:var(--rose)}
+footer{background:#4a0a19;color:var(--rose);font-size:.78rem;padding:26px 0 100px;text-align:center}
+footer p{max-width:46em;margin:0 auto 8px}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,250,246,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;align-items:center;justify-content:space-between;gap:12px;z-index:50}
+.sticky .btn{padding:13px 20px;font-size:.95rem}
+.sticky div{font-size:.8rem;line-height:1.25}
+.sticky div b{font-size:1.05rem;color:var(--wine)}
+
+@media (max-width:860px){
+  .hero .grid,.kit .grid{grid-template-columns:1fr}
+  .hero{padding-top:36px} .hero .txt{text-align:left}
+  .steps,.exgrid{grid-template-columns:1fr}
+  .cards,.fitgrid{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .btn{width:100%}
+  .sticky{display:flex}
+  .sticky .btn{width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="top">Acceso inmediato · <b>9 USD, pago único</b> · Garantía de 7 días</div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div class="txt">
+      <span class="eyebrow">Kit Traductor de Mensajes · 5 guías</span>
+      <h1>Deja de adivinar qué quiso decir <em>con ese mensaje.</em></h1>
+      <p class="lead">5 guías cortas para leer sus mensajes con hechos y saber si es <b>interés real, ambigüedad o evasión</b>. Y el mensaje exacto para responder sin sonar intensa.</p>
+      <ul class="ticks">
+        <li>Semáforo para leerlo: 🟢 interés · 🟡 ambiguo · 🔴 evasión</li>
+        <li>12 mensajes listos para copiar según cómo está él</li>
+        <li>15 conversaciones reales traducidas línea por línea</li>
+      </ul>
+      <a class="btn cta" href="#oferta">Quiero mi kit <small>· 9 USD</small></a>
+      <p class="fine">Pago seguro por Hotmart · Garantía de 7 días</p>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="phead"><div class="av"></div>Él</div>
+        <div class="chat">
+          <div class="b me">¿Nos vemos esta semana?</div>
+          <div class="b him">Cuando pueda te aviso 😊</div>
+          <div class="tr"><b>🟡 Traducción</b>Plan abierto, sin fecha. La pelota queda en su cancha. No es un “no”, pero tampoco es un sí.</div>
+          <div class="tr reply"><b>Responde así</b>“Dale, avísame cuando tengas fecha.” Y no vuelvas a escribir. Si en 3–4 días no propone, ya tienes tu respuesta.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap">
+    <h2>¿Te suena alguna de estas?</h2>
+    <p class="sub">No es que seas “intensa”. Es que un mensaje corto deja demasiado espacio para la duda.</p>
+    <div class="cards">
+      <div class="card"><q>Leí el chat diez veces y sigo sin saber si le intereso.</q><p>Cada relectura sube la ansiedad en lugar de bajarla.</p></div>
+      <div class="card"><q>Le mandé captura a tres amigas y cada una me dijo algo distinto.</q><p>Más opiniones, más ruido.</p></div>
+      <div class="card"><q>Me respondió “jaja” a algo importante. ¿Qué hago con eso?</q><p>Tres lecturas posibles y ninguna te tranquiliza.</p></div>
+      <div class="card"><q>Escribí el mensaje, lo borré, lo volví a escribir…</q><p>Y al final no mandaste nada, o mandaste demasiado.</p></div>
+    </div>
+    <p class="turn">El problema no eres tú. Es que estás leyendo <b>sensaciones</b>. El kit te enseña a leer <b>hechos</b>.</p>
+  </div>
+</section>
+
+<section class="center">
+  <div class="wrap">
+    <span class="eyebrow" style="display:block;text-align:center">Cómo funciona</span>
+    <h2>Tres pasos para dejar de adivinar</h2>
+    <p class="sub">Sirve para chats de WhatsApp, Instagram o cualquier app. Lo lees desde tu celular.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Mide las 3 señales</h3><p>Con la tabla puntúas su ritmo, su iniciativa y su evasión. Hechos, no corazonadas.</p></div>
+      <div class="step"><div class="num">2</div><h3>Compara con los casos</h3><p>15 conversaciones traducidas línea por línea: qué dijo, qué suele significar y qué funcionó después.</p></div>
+      <div class="step"><div class="num">3</div><h3>Responde con calma</h3><p>Copia uno de los 12 mensajes según si él está tibio, lejos o listo. O decide no contestar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ex">
+  <div class="wrap">
+    <span class="eyebrow" style="display:block;text-align:center">Así se ve por dentro</span>
+    <h2 style="text-align:center;font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:34px">Tres mensajes, tres traducciones</h2>
+    <div class="exgrid">
+      <div class="exc g">
+        <div class="exh"><span class="dot"></span>Interés real</div>
+        <div class="exb">
+          <div class="msg">“Me encantó la cena. ¿Repetimos el jueves a las 8? Yo reservo, tú elige la comida.”</div>
+          <div class="means"><b>Significa:</b> propone con día y hora y te facilita la logística. Hay hechos, no promesas.</div>
+          <div class="send"><b>Responde:</b> “Me encanta, jueves a las 8. Elijo italiana.”</div>
+        </div>
+      </div>
+      <div class="exc y">
+        <div class="exh"><span class="dot"></span>Ambiguo</div>
+        <div class="exb">
+          <div class="msg">“Buen día, ¿cómo amaneciste?” · “Qué calor hoy.” · “¿Viste el partido?”</div>
+          <div class="means"><b>Significa:</b> mantiene el contacto todos los días, pero nunca propone. Entretenimiento, no inversión.</div>
+          <div class="send"><b>Responde:</b> “Me gusta charlar contigo. ¿Nos vemos esta semana?”</div>
+        </div>
+      </div>
+      <div class="exc r">
+        <div class="exh"><span class="dot"></span>Evasión</div>
+        <div class="exb">
+          <div class="msg">“Ey, qué onda, hace rato no hablamos. Estuve a full con todo. ¿Cómo andas?”</div>
+          <div class="means"><b>Significa:</b> se acordó de ti, pero no explica el silencio ni trae un plan.</div>
+          <div class="send"><b>Responde:</b> “Hola. Estuviste varios días sin escribir. Si quieres vernos, propón algo concreto.”</div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Ejemplos construidos a partir de situaciones comunes. Sirven para entrenar tu ojo, no para adivinar tu caso.</p>
+  </div>
+</section>
+
+<section class="kit">
+  <div class="wrap grid">
+    <img src="kit.webp" alt="Kit Traductor de Mensajes: 5 guías descargables" loading="lazy" width="1254" height="1254">
+    <div>
+      <span class="eyebrow">Todo lo que recibes</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);margin-top:8px">El kit completo: 5 guías</h2>
+      <ul class="items">
+        <li><div class="ic">📊</div><div><b>La tabla de las 3 señales</b><span>Ritmo, iniciativa y evasión: puntúa lo que hace, no lo que promete.</span></div></li>
+        <li><div class="ic">📖</div><div><b>15 conversaciones traducidas</b><span>Chats línea por línea, con la lectura y el mensaje que funcionó.</span></div></li>
+        <li><div class="ic">✉️</div><div><b>El mensaje de vuelta</b><span>12 mensajes listos para copiar: él está tibio, lejos o listo.</span></div></li>
+        <li><div class="ic">✅</div><div><b>Checklist de la primera cita</b><span>Confirma en persona lo que leíste en el chat (y cuida tu seguridad).</span></div></li>
+        <li><div class="ic">🌙</div><div><b>Cómo dejar de releer el chat</b><span>El protocolo de 5 minutos para cuando te gana la ansiedad.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fit">
+  <div class="wrap">
+    <h2 style="text-align:center;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:30px">¿Es para ti?</h2>
+    <div class="fitgrid">
+      <div class="fitc yes"><h3>Sí, si…</h3><ul>
+        <li>Estás conociendo a alguien y no sabes si va en serio.</li>
+        <li>Te cuesta saber qué responder sin quedar como “la intensa”.</li>
+        <li>Quieres dejar de perder horas releyendo y preguntando.</li>
+        <li>Prefieres decidir con hechos, no con corazonadas.</li>
+      </ul></div>
+      <div class="fitc no"><h3>No, si…</h3><ul>
+        <li>Buscas trucos para manipular o “enganchar” a alguien.</li>
+        <li>Esperas que un mensaje perfecto cambie a una persona desinteresada.</li>
+        <li>Necesitas terapia o hay violencia: ahí lo primero es pedir ayuda profesional.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="box">
+      <span class="eyebrow">Pago único · sin mensualidades</span>
+      <h2>Kit Traductor de Mensajes</h2>
+      <div class="price">9 <small>USD</small></div>
+      <p class="perday">Un solo pago. Es tuyo para siempre.</p>
+      <ul>
+        <li>La tabla de las 3 señales</li>
+        <li>15 conversaciones traducidas</li>
+        <li>El mensaje de vuelta: 12 mensajes listos</li>
+        <li>Checklist de la primera cita</li>
+        <li>Cómo dejar de releer el chat</li>
+        <li>PDF descargable, acceso inmediato</li>
+      </ul>
+      <a class="btn cta checkout" href="#" data-checkout>Quiero mi kit por 9 USD</a>
+      <div class="trust"><span>🔒 Pago seguro con Hotmart</span><span>💳 Tarjeta de débito o crédito</span><span>🌎 Se cobra en tu moneda local</span></div>
+    </div>
+    <div class="guar">
+      <div class="seal">7<small>DÍAS</small></div>
+      <div><b>Garantía de 7 días.</b> Si en la primera semana sientes que no es para ti, pides el reembolso desde Hotmart y te devuelven el 100%.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 style="text-align:center;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:30px">Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Cómo recibo el kit?</summary><p>Apenas se confirma el pago, Hotmart te envía un correo con el acceso a las 5 guías en PDF. Revisa también spam o promociones.</p></details>
+      <details><summary>¿Necesito descargar una app?</summary><p>No. Son PDF que abres en tu celular o computadora, y puedes imprimir la tabla y el checklist.</p></details>
+      <details><summary>¿Sirve para WhatsApp, Instagram u otras apps?</summary><p>Sí. Lo que se lee es la conducta (ritmo, iniciativa, evasión), no la app donde escribe.</p></details>
+      <details><summary>¿Es una suscripción?</summary><p>No. Pagas 9 USD una sola vez y el kit es tuyo. No hay cobros mensuales.</p></details>
+      <details><summary>¿Puedo pagar desde Guatemala, El Salvador, Honduras, Nicaragua, Costa Rica o Panamá?</summary><p>Sí. Pagas con tarjeta de débito o crédito y Hotmart muestra el precio convertido a tu moneda.</p></details>
+      <details><summary>¿Me dice con certeza qué siente él?</summary><p>No, y nadie puede. Lo que hace es ayudarte a leer la conducta observable (ritmo, iniciativa, evasión) para que decidas con más calma y menos ansiedad.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Tu paz vale más que cualquier “jaja”.</h2>
+    <p>Deja de descifrar sola. Mide las señales, lee los hechos y responde desde la calma.</p>
+    <a class="btn cta checkout" href="#" data-checkout>Quiero mi kit · 9 USD</a>
+    <p class="fine">Acceso inmediato · Pago único · Garantía de 7 días</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>El Kit Traductor de Mensajes es un material educativo y de orientación. No reemplaza la ayuda de una psicóloga ni de profesionales. Si hay presión, control, insultos o miedo, prioriza tu seguridad y habla con alguien de confianza o con una línea de ayuda de tu país.</p>
+    <p>Este sitio no forma parte de Facebook ni de Meta Platforms, Inc.</p>
+    <p>© 2026 Kit Traductor de Mensajes</p>
+  </div>
+</footer>
+
+<div class="sticky"><div>Kit Traductor de Mensajes<br><b>9 USD · pago único</b></div><a class="btn checkout" href="#" data-checkout>Empezar</a></div>
+
+<script>
+  document.querySelectorAll('[data-checkout]').forEach(function(a){
+    a.href = window.CHECKOUT_URL;
+    a.addEventListener('click', function(){
+      try{ if (window.fbq) fbq('track','InitiateCheckout',{value:9,currency:'USD',content_name:'Kit Traductor de Mensajes'}); }catch(e){}
+    });
+  });
+</script>
+</body>
+</html>
