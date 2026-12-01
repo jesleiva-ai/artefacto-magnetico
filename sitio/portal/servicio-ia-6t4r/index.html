@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu Primer Servicio con IA · Claude Trabaja por Ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/base.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="phead"><span class="brand">CLAUDE TRABAJA POR TI</span><div class="tools" style="margin:0"><button class="tbtn" id="themeBtn">☀️ Modo claro</button><button class="tbtn" id="sizeBtn">A+ Letra más grande</button></div></div>
+  <span class="eyebrow">Sistema de 30 días</span>
+  <h1>Tu Primer Servicio con IA</h1>
+  <p class="lead">De la idea a tu primer cliente pago: eliges qué ofrecer, le pones precio, consigues clientes y entregas con ayuda de Claude.</p>
+  <div class="box warn">Ningún sistema garantiza ingresos. Lo que logres depende de tu esfuerzo, tu experiencia y tu mercado. Aquí tienes el camino completo y las herramientas para recorrerlo.</div>
+  <p><a href="../">← Volver a mi portal</a></p>
+  <div class="tabs">
+    <button data-tab="elegir">1 · Elige</button>
+    <button data-tab="precio">2 · Precio</button>
+    <button data-tab="clientes">3 · Clientes</button>
+    <button data-tab="propuesta">4 · Propuesta y cobro</button>
+    <button data-tab="entrega">5 · Entrega</button>
+    <button data-tab="plan">6 · Plan 30 días</button>
+  </div>
+
+  <!-- 1 ELEGIR -->
+  <section class="tab" id="t-elegir">
+    <h2>¿Qué servicio te conviene?</h2>
+    <p>Responde 4 preguntas y te recomendamos por dónde empezar.</p>
+    <div class="box"><form class="form" id="quiz" onsubmit="return false">
+      <label>1. ¿Qué disfrutas más?
+        <select id="q1"><option value="escribir">Escribir y comunicar</option><option value="ordenar">Ordenar, organizar y planificar</option><option value="ensenar">Enseñar y explicar</option><option value="vender">Vender y tratar con clientes</option></select></label>
+      <label>2. ¿En qué tienes más experiencia?
+        <select id="q2"><option value="oficina">Trabajo de oficina o administración</option><option value="oficio">Un oficio o profesión específica</option><option value="comercio">Comercio o atención al público</option><option value="docencia">Docencia o capacitación</option></select></label>
+      <label>3. ¿Cuántas horas por semana tienes?
+        <select id="q3"><option value="poco">Menos de 5</option><option value="medio">Entre 5 y 15</option><option value="mucho">Más de 15</option></select></label>
+      <label>4. ¿Conoces dueños de negocios o profesionales independientes?
+        <select id="q4"><option value="si">Sí, varios</option><option value="algunos">Algunos</option><option value="no">Casi ninguno</option></select></label>
+    </form></div>
+    <div class="box tip" id="rec"></div>
+  </section>
+
+  <!-- 2 PRECIO -->
+  <section class="tab" id="t-precio">
+    <h2>Calculadora de precios</h2>
+    <p>Pon cuánto quieres ganar por hora y cuánto tiempo te lleva cada entrega. Te armamos 3 paquetes.</p>
+    <div class="box"><form class="form" id="calc" onsubmit="return false">
+      <label>Moneda <input id="mon" value="US$"></label>
+      <label>¿Cuánto quieres ganar por hora? <input id="hora" type="number" min="1" value="10" inputmode="decimal"></label>
+      <label>¿Cuántas horas te lleva una entrega básica (con ayuda de Claude)? <input id="hs" type="number" min="0.5" step="0.5" value="2" inputmode="decimal"></label>
+    </form></div>
+    <div class="grid" id="paq"></div>
+    <p>Después valida el precio con tu mercado:</p>
+    <div class="prompt"><span class="lbl">Validar precios</span>Vivo en [ciudad, país] y voy a ofrecer [servicio] a [tipo de cliente] en 3 paquetes: [paquetes con precios]. ¿Te parecen razonables para mi mercado? ¿Qué debería preguntar a 3 posibles clientes para confirmarlo?</div>
+  </section>
+
+  <!-- 3 CLIENTES -->
+  <section class="tab" id="t-clientes">
+    <h2>10 mensajes para conseguir clientes</h2>
+    <p>Completa los corchetes y envíalos por WhatsApp, correo o en persona. Pide a Claude que los adapte a tu estilo.</p>
+    <div class="prompt"><span class="lbl">1 · A un conocido con negocio</span>Hola [nombre], ¿cómo estás? Te cuento que empecé a ofrecer [servicio] para negocios como el tuyo. Uso inteligencia artificial para hacerlo rápido y con mis [años] años de experiencia en [área]. ¿Te gustaría que te haga una muestra sin costo?</div>
+    <div class="prompt"><span class="lbl">2 · Pedir recomendación</span>Hola [nombre], estoy arrancando con [servicio]. ¿Conoces a alguien con un negocio o emprendimiento que pueda necesitarlo? Te agradecería mucho que me recomiendes.</div>
+    <div class="prompt"><span class="lbl">3 · Seguimiento sin presionar</span>Hola [nombre], te escribo por lo que hablamos de [servicio]. ¿Pudiste pensarlo? Si quieres, te muestro un ejemplo de lo que haría para [su negocio].</div>
+    <div class="prompt"><span class="lbl">4 · Publicación en tus redes</span>Escríbeme una publicación para mis redes contando que empecé a ofrecer [servicio], con mi experiencia de [años] años en [área], y que tengo 3 lugares para una primera prueba sin costo esta semana.</div>
+    <div class="prompt"><span class="lbl">5 · Grupo de vecinos o comunidad</span>Hola a todos 👋 Soy [nombre], vecino/a de [barrio]. Ayudo a comercios y profesionales con [servicio]. Si a alguien le sirve, me escribe por privado y le cuento.</div>
+    <div class="prompt"><span class="lbl">6 · Después de una muestra</span>Hola [nombre], ¿qué te pareció la muestra? Si te sirvió, puedo hacerlo todos los meses con el paquete [paquete] por [precio]. ¿Lo charlamos?</div>
+    <div class="prompt"><span class="lbl">7 · Ex compañeros de trabajo</span>Hola [nombre], ¡tanto tiempo! Te cuento que ahora ofrezco [servicio] por mi cuenta. Si en [empresa] o en tu entorno lo necesitan, me encantaría ayudar.</div>
+    <div class="prompt"><span class="lbl">8 · Pedir un testimonio</span>Hola [nombre], ¡gracias por confiar en mí! ¿Me escribirías dos líneas contando qué te pareció mi trabajo? Me ayuda mucho a conseguir nuevos clientes.</div>
+    <div class="prompt"><span class="lbl">9 · Reactivar un cliente</span>Hola [nombre], hace un tiempo trabajamos juntos en [trabajo]. Este mes tengo lugar para [servicio]. ¿Hay algo en lo que pueda ayudarte?</div>
+    <div class="prompt"><span class="lbl">10 · Responder "¿cuánto sale?"</span>Escribe una respuesta amable a un posible cliente que me pregunta cuánto sale [servicio]. Mis paquetes son [paquetes]. Recomiéndale uno según lo que necesita: [necesidad].</div>
+  </section>
+
+  <!-- 4 PROPUESTA Y COBRO -->
+  <section class="tab" id="t-propuesta">
+    <h2>Propuesta que se acepta</h2>
+    <div class="prompt"><span class="lbl">Propuesta de una página</span>Actúa como consultor comercial. Redacta una propuesta de una página para [cliente], que necesita [necesidad]. Incluye: lo que entendí de su situación, qué voy a hacer, entregables, plazo de [plazo], precio de [precio], forma de pago y por qué elegirme ([tu experiencia]). Tono profesional y cálido.</div>
+    <h2>Cómo cobrar</h2>
+    <ul>
+      <li><b>Pide un adelanto</b> del 50% para trabajos nuevos, sobre todo con clientes que no conoces.</li>
+      <li><b>Usa medios que ya tienes:</b> transferencia bancaria, billeteras virtuales o plataformas de pago de tu país.</li>
+      <li><b>Deja todo por escrito:</b> qué incluye, cuántos cambios, plazos y precio. Un mensaje de confirmación alcanza para empezar.</li>
+      <li><b>Consulta tu situación impositiva</b> con un contador de tu país antes de facturar con regularidad.</li>
+    </ul>
+    <div class="prompt"><span class="lbl">Confirmación de trabajo</span>Escribe un mensaje de confirmación para [cliente] con lo acordado: servicio [servicio], entregables [entregables], plazo [plazo], precio [precio], adelanto de [adelanto] y [cantidad] rondas de cambios incluidas. Tono amable y claro.</div>
+  </section>
+
+  <!-- 5 ENTREGA -->
+  <section class="tab" id="t-entrega">
+    <h2>Entrega con ayuda de Claude</h2>
+    <p>Crea un Proyecto en Claude por cada cliente y pega estas instrucciones. Así cada entrega sale con el tono y los datos del cliente.</p>
+    <div class="prompt"><span class="lbl">Proyecto por cliente</span>Este proyecto es para mi cliente [nombre del negocio], que se dedica a [rubro] en [ciudad]. Su público es [público]. Su tono es [tono]. Sus productos o servicios principales son [lista]. Cuando te pida textos o documentos para este cliente, respeta ese tono, no inventes datos y avísame si falta información.</div>
+    <h3>Pedidos según tu servicio</h3>
+    <div class="prompt"><span class="lbl">Contenido mensual para redes</span>Arma el calendario de [cantidad] publicaciones de este mes para el cliente, con fecha sugerida, tema, texto completo y una idea de imagen para cada una.</div>
+    <div class="prompt"><span class="lbl">Resumen de documentos</span>Resume este documento del cliente en una página: puntos clave, fechas, montos, riesgos y acciones recomendadas.</div>
+    <div class="prompt"><span class="lbl">Planilla de control</span>Diseña una planilla para que el cliente controle [ventas / gastos / stock], con columnas, fórmulas sugeridas y una explicación simple de cómo usarla.</div>
+    <div class="prompt"><span class="lbl">Revisión de calidad antes de entregar</span>Revisa este trabajo como si fueras el cliente más exigente: errores, partes poco claras, datos que conviene verificar y 3 mejoras. Después dame la versión final.</div>
+    <div class="box tip"><b>Regla de oro:</b> Claude hace el borrador; tú revisas, corriges y le pones tu criterio. Eso es lo que el cliente paga.</div>
+  </section>
+
+  <!-- 6 PLAN 30 DÍAS -->
+  <section class="tab" id="t-plan">
+    <h2>Plan de 30 días</h2>
+    <h3>Semana 1 · Decide</h3>
+    <label class="check"><input type="checkbox">Hice el test y elegí un solo servicio.</label>
+    <label class="check"><input type="checkbox">Armé mis 3 paquetes con la calculadora.</label>
+    <label class="check"><input type="checkbox">Validé precios con Claude y con 2 personas reales.</label>
+    <h3>Semana 2 · Muestra</h3>
+    <label class="check"><input type="checkbox">Hice una muestra gratis para alguien de confianza.</label>
+    <label class="check"><input type="checkbox">Pedí su opinión y un testimonio.</label>
+    <label class="check"><input type="checkbox">Mejoré mi servicio con lo que me dijeron.</label>
+    <h3>Semana 3 · Ofrece</h3>
+    <label class="check"><input type="checkbox">Envié el mensaje 1 a 10 personas.</label>
+    <label class="check"><input type="checkbox">Publiqué en mis redes (mensaje 4).</label>
+    <label class="check"><input type="checkbox">Hice seguimiento a quienes respondieron.</label>
+    <h3>Semana 4 · Cobra</h3>
+    <label class="check"><input type="checkbox">Envié al menos una propuesta.</label>
+    <label class="check"><input type="checkbox">Confirmé el trabajo por escrito y cobré el adelanto.</label>
+    <label class="check"><input type="checkbox">Entregué y pedí una recomendación. 🎉</label>
+  </section>
+</div>
+<script>
+var REC={
+ escribir:["Textos para negocios","Publicaciones, descripciones de productos y respuestas a clientes para comercios y profesionales."],
+ ordenar:["Asistente virtual y planillas","Organizar correo, agenda, documentos y planillas de control para independientes y pymes."],
+ ensenar:["Clases de IA para tu generación","Enseñar a otras personas de tu edad a usar Claude, en grupos chicos o de a uno."],
+ vender:["Atención al cliente para comercios","Respuestas modelo, preguntas frecuentes y seguimiento de clientes para negocios locales."]
+};
+var EXP={oficina:"Tu experiencia en oficina suma confianza para tareas de documentos y organización.",oficio:"Aprovecha tu oficio: puedes ofrecer consultoría o guías sobre lo que sabes, con ayuda de Claude.",comercio:"Conoces al cliente de un comercio: eso vale oro para escribir y responder por ellos.",docencia:"Sabes explicar: eso hace que tus clases o materiales se destaquen."};
+function quiz(){var r=REC[document.getElementById("q1").value],h=document.getElementById("q3").value,c=document.getElementById("q4").value;
+  var t="<h3>Te recomendamos empezar con: "+r[0]+"</h3><p>"+r[1]+"</p><p>"+EXP[document.getElementById("q2").value]+"</p>";
+  t+="<p><b>Ritmo sugerido:</b> "+(h==="poco"?"un solo cliente a la vez, con el paquete básico.":h==="medio"?"2 o 3 clientes con paquete mensual.":"puedes apuntar a 5 clientes mensuales.")+"</p>";
+  t+="<p><b>Primeros clientes:</b> "+(c==="no"?"empieza por grupos de tu barrio, ex compañeros y redes (mensajes 4, 5 y 7).":"empieza por tus conocidos con el mensaje 1 y pide recomendaciones (mensaje 2).")+"</p>";
+  document.getElementById("rec").innerHTML=t}
+document.getElementById("quiz").addEventListener("input",quiz);quiz();
+function calc(){var m=document.getElementById("mon").value||"US$",h=parseFloat(document.getElementById("hora").value)||0,hs=parseFloat(document.getElementById("hs").value)||0;
+  var b=Math.round(h*hs),p=[["Básico","1 entrega",b],["Estándar","4 entregas al mes",Math.round(b*4*0.9)],["Completo","8 entregas al mes + 1 extra",Math.round(b*9*0.85)]];
+  document.getElementById("paq").innerHTML=p.map(function(x){return '<div class="tile"><span class="n">'+x[0].toUpperCase()+'</span><b>'+m+' '+x[2]+'</b><small>'+x[1]+'</small></div>'}).join("")}
+document.getElementById("calc").addEventListener("input",calc);calc();
+</script>
+</body>
+</html>

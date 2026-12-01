@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tutor Personal IA · Claude Trabaja por Ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/base.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="phead"><span class="brand">CLAUDE TRABAJA POR TI</span><div class="tools" style="margin:0"><button class="tbtn" id="themeBtn">☀️ Modo claro</button><button class="tbtn" id="sizeBtn">A+ Letra más grande</button></div></div>
+  <span class="eyebrow">Tu acompañamiento 1 a 1</span>
+  <h1>Tutor Personal IA</h1>
+  <p class="lead">Tu tutor está disponible las 24 horas, todos los días. Tiene dos partes: un asistente aquí mismo que responde las dudas más comunes al instante, y un tutor dentro de tu propio Claude con el que puedes conversar de lo que quieras.</p>
+  <p><a href="../">← Volver a mi portal</a></p>
+
+  <div class="tabs">
+    <button data-tab="asistente">💬 Pregúntale ahora</button>
+    <button data-tab="tutor">🎓 Tu tutor en Claude</button>
+    <button data-tab="plan">🗓️ Plan de 30 días</button>
+    <button data-tab="trabado">🆘 Si te trabas</button>
+  </div>
+
+  <!-- ASISTENTE -->
+  <section class="tab" id="t-asistente">
+    <p>Escribe tu duda con tus palabras o toca uno de los temas. Este asistente responde las preguntas más frecuentes del método. Para conversaciones más largas, usa <a href="#tutor">tu tutor en Claude</a>.</p>
+    <div class="chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inp" id="f"><input id="q" placeholder="Escribe tu duda aquí…" autocomplete="off" aria-label="Tu pregunta"><button>Enviar</button></form>
+    </div>
+  </section>
+
+  <!-- TUTOR EN CLAUDE -->
+  <section class="tab" id="t-tutor">
+    <h2>Crea tu tutor en 3 minutos</h2>
+    <ol>
+      <li>Abre Claude y entra a <b>Proyectos</b>. Crea uno nuevo llamado <b>"Mi tutor"</b>.</li>
+      <li>Copia el texto de abajo y pégalo en las <b>instrucciones del proyecto</b>.</li>
+      <li>Abre una conversación dentro del proyecto y escribe: <i>"Hola, empecemos"</i>.</li>
+    </ol>
+    <div class="prompt"><span class="lbl">Instrucciones de tu tutor</span>Eres mi tutor personal para aprender a usar Claude con el método "Claude Trabaja por Ti" de 7 días. Soy una persona mayor de 40 que está aprendiendo desde cero.
+
+Cómo debes acompañarme:
+1. Al empezar cada conversación, pregúntame en qué día del método estoy y cómo me fue con el ejercicio anterior.
+2. Explícame todo con palabras simples, ejemplos de la vida diaria y pasos numerados. Si uso una palabra técnica mal, corrígeme con amabilidad.
+3. Dame una sola tarea por vez y espera mi respuesta antes de seguir.
+4. Si me trabo, no me des la respuesta completa de entrada: dame una pista y pregúntame qué veo en mi pantalla.
+5. Celebra cada avance, por pequeño que sea. Nunca me hagas sentir que es tarde para aprender.
+6. Cuando termine los 7 días, ayúdame a armar un plan para usar lo aprendido en mi trabajo, en mi búsqueda de empleo o para generar ingresos.
+7. Si no sabes algo con certeza o depende de mi país, dímelo y sugiéreme cómo verificarlo.
+
+Los 7 días del método son: 1) Pierde el miedo, 2) Que te conozca (preferencias y Proyectos), 3) Adiós al papeleo (subir documentos), 4) Escribe como profesional, 5) Conecta tu día a día (conectores), 6) Que trabaje solo (recetas y Skills), 7) Convierte lo aprendido en ingresos.</div>
+    <div class="box tip"><b>Por qué funciona:</b> tu tutor recuerda las instrucciones en cada conversación del proyecto, se adapta a tu ritmo y no se cansa de explicar. Es tu profesor particular, sin horarios.</div>
+  </section>
+
+  <!-- PLAN 30 DÍAS -->
+  <section class="tab" id="t-plan">
+    <h2>Plan de 30 días de práctica guiada</h2>
+    <p>Una práctica corta por día para que lo aprendido se vuelva costumbre. Marca cada día al terminarlo; tu avance queda guardado en este dispositivo.</p>
+    <h3>Semana 1 · Soltura</h3>
+    <label class="check"><input type="checkbox">Día 1 · Pídele a Claude que te explique una noticia del día en 5 líneas.</label>
+    <label class="check"><input type="checkbox">Día 2 · Usa la fórmula rol + contexto + tarea + formato para un mensaje real.</label>
+    <label class="check"><input type="checkbox">Día 3 · Pídele 3 versiones de un mismo mensaje y elige la mejor.</label>
+    <label class="check"><input type="checkbox">Día 4 · Sube la foto de un papel y pídele un resumen.</label>
+    <label class="check"><input type="checkbox">Día 5 · Arma con Claude tu lista de compras de la semana.</label>
+    <label class="check"><input type="checkbox">Día 6 · Pregúntale cómo hacer algo que siempre postergaste.</label>
+    <label class="check"><input type="checkbox">Día 7 · Cuéntale a tu tutor cómo te fue en la semana.</label>
+    <h3>Semana 2 · Trabajo</h3>
+    <label class="check"><input type="checkbox">Día 8 · Responde con Claude un correo que tenías pendiente.</label>
+    <label class="check"><input type="checkbox">Día 9 · Crea un Proyecto para tu trabajo o actividad.</label>
+    <label class="check"><input type="checkbox">Día 10 · Enséñale tu estilo con 3 textos tuyos.</label>
+    <label class="check"><input type="checkbox">Día 11 · Prepara con Claude tu próxima reunión o trámite.</label>
+    <label class="check"><input type="checkbox">Día 12 · Convierte una tarea que repites en una receta.</label>
+    <label class="check"><input type="checkbox">Día 13 · Pídele que revise algo que escribiste y te diga cómo mejorarlo.</label>
+    <label class="check"><input type="checkbox">Día 14 · Ordena con Claude tus pendientes de la semana.</label>
+    <h3>Semana 3 · Oportunidades</h3>
+    <label class="check"><input type="checkbox">Día 15 · Pídele a tu tutor 3 formas de usar la IA en tu oficio.</label>
+    <label class="check"><input type="checkbox">Día 16 · Actualiza tu currículum con el bono del portal.</label>
+    <label class="check"><input type="checkbox">Día 17 · Escribe tu perfil de LinkedIn o tu presentación profesional.</label>
+    <label class="check"><input type="checkbox">Día 18 · Practica una entrevista con Claude como entrevistador.</label>
+    <label class="check"><input type="checkbox">Día 19 · Elige un servicio del bono "Gana con IA".</label>
+    <label class="check"><input type="checkbox">Día 20 · Arma con Claude los 3 paquetes de ese servicio.</label>
+    <label class="check"><input type="checkbox">Día 21 · Escribe el mensaje para ofrecerlo a tus conocidos.</label>
+    <h3>Semana 4 · Acción</h3>
+    <label class="check"><input type="checkbox">Día 22 · Envía tu mensaje a 5 personas.</label>
+    <label class="check"><input type="checkbox">Día 23 · Haz una muestra gratis para alguien de confianza.</label>
+    <label class="check"><input type="checkbox">Día 24 · Pide una opinión sincera sobre esa muestra.</label>
+    <label class="check"><input type="checkbox">Día 25 · Mejora tu servicio con lo que te dijeron.</label>
+    <label class="check"><input type="checkbox">Día 26 · Enseña a alguien de tu edad algo que aprendiste.</label>
+    <label class="check"><input type="checkbox">Día 27 · Haz una lista de 10 tareas que Claude ya hace por ti.</label>
+    <label class="check"><input type="checkbox">Día 28 · Pídele a tu tutor un plan para el próximo mes.</label>
+    <label class="check"><input type="checkbox">Día 29 · Repasa el día del método que más te costó.</label>
+    <label class="check"><input type="checkbox">Día 30 · Escribe qué cambió en tu vida en este mes. ¡Felicitaciones! 🎉</label>
+  </section>
+
+  <!-- SI TE TRABAS -->
+  <section class="tab" id="t-trabado">
+    <h2>Cómo pedir ayuda cuando te trabas</h2>
+    <p>La mejor forma de destrabarte es contarle a Claude exactamente qué ves. Copia este pedido y complétalo:</p>
+    <div class="prompt"><span class="lbl">Me trabé</span>Me trabé intentando [lo que querías hacer]. Estoy usando Claude desde [el celular / la computadora]. En mi pantalla veo [describe lo que ves: botones, mensajes, colores]. Ya probé [lo que intentaste]. Explícame paso a paso qué hacer, con palabras simples.</div>
+    <div class="box tip"><b>Truco:</b> saca una captura de pantalla y súbela a Claude con la pregunta <i>"¿Qué tengo que tocar aquí para…?"</i>. Claude puede ver la imagen y señalarte dónde tocar.</div>
+    <h3>Si la respuesta no te sirve</h3>
+    <ul><li>Escribe: <i>"No entendí. Explícamelo de nuevo como si tuviera 12 años."</i></li><li>Escribe: <i>"Dame un ejemplo con [algo de tu vida]."</i></li><li>Escribe: <i>"Hazlo más corto."</i></li></ul>
+    <p>¿Problemas con tu compra o tu acceso? Escribe a <b>jesicanoelialeiva@gmail.com</b>.</p>
+  </section>
+</div>
+
+<script>
+var KB=[
+ {k:"cuenta crear registrar registro empezar abrir entrar login iniciar sesion",a:"Para crear tu cuenta:\n1. Entra a claude.ai o descarga la app Claude en tu celular.\n2. Toca \"Continuar con Google\" o escribe tu correo.\n3. Si usas correo, te llega un código: lo copias y listo.\nNo necesitas tarjeta para empezar. Repasa el Día 1 del portal si quieres más detalle."},
+ {k:"pago pagar gratis gratuito plan pro precio cobra tarjeta suscripcion",a:"Para hacer el método no necesitas pagar Claude: todo arranca con la cuenta gratuita. La versión gratuita tiene un límite de mensajes por período; si lo alcanzas, espera unas horas y sigue. Algunas funciones avanzadas (como ciertos conectores) son de los planes pagos, y Claude te avisa cuando hace falta."},
+ {k:"limite limites mensajes espera esperar bloqueado alcance",a:"Si Claude te dice que alcanzaste el límite de mensajes, no hiciste nada mal: la cuenta gratuita tiene un tope por período. Espera unas horas y podrás seguir. Para aprovechar mejor tus mensajes, escribe pedidos completos con la fórmula del Día 1 en lugar de muchas preguntas cortas."},
+ {k:"proyecto proyectos carpeta instrucciones crear proyecto",a:"Un Proyecto es como una carpeta con memoria. Para crearlo:\n1. Busca \"Proyectos\" en el menú de la izquierda (en el celular, en el menú ☰).\n2. Toca \"Crear proyecto\" y ponle un nombre.\n3. Pega las instrucciones en el espacio de instrucciones del proyecto.\nEn el portal tienes el Constructor de Proyectos que te las arma."},
+ {k:"archivo subir documento pdf foto imagen adjuntar clip excel word",a:"Para subir un archivo, toca el clip 📎 o el \"+\" en el cuadro donde escribes, elige el archivo (PDF, Word, Excel o una foto) y escribe qué quieres que haga con él. Si es un papel impreso, sácale una foto con buena luz."},
+ {k:"generico generica sirve mala respuesta no entiende responde mal raro robot",a:"Si la respuesta es genérica, casi siempre falta contexto. Prueba con la fórmula: Actúa como [rol]. Mi situación es [contexto]. Necesito que [tarea]. Dámelo en formato [formato]. Y si igual no te sirve, pídele: \"Hazme 3 preguntas para entender mejor lo que necesito\"."},
+ {k:"no entiendo dificil complicado explicar simple facil confuso",a:"Escríbele a Claude: \"No entendí. Explícamelo de nuevo con palabras muy simples y un ejemplo de la vida diaria.\" También puedes pegar en tus preferencias la instrucción \"Explícame fácil\" de la Biblioteca de Instrucciones Maestras del portal."},
+ {k:"recuerda memoria olvida olvido conocer repetir cada chat",a:"Claude no recuerda conversaciones anteriores por defecto. Para que te conozca: 1) completa \"Sobre mí\" en tus preferencias (Configuración), y 2) usa Proyectos con instrucciones. Es lo que enseña el Día 2."},
+ {k:"conector conectores drive gmail calendario google integracion",a:"Los conectores le dan a Claude permiso para leer herramientas como Google Drive, Gmail o Calendar. Se activan en Configuración → Conectores. Algunos son de planes pagos. Si no quieres conectar nada, copia y pega la información: funciona casi igual."},
+ {k:"seguro seguridad privacidad datos contraseña privado peligro",a:"Buenas prácticas de privacidad:\n• Nunca le pases contraseñas ni números de tarjeta.\n• Evita datos de salud o personales de otras personas.\n• Tú decides qué conectar y puedes quitar permisos cuando quieras.\nClaude no publica nada ni toca tus archivos sin que se lo pidas."},
+ {k:"celular telefono app movil android iphone",a:"Claude tiene app para Android y iPhone: búscala como \"Claude\" en Google Play o App Store. En el celular puedes dictarle con el micrófono del teclado en vez de escribir y sacarle fotos a papeles para que te los explique."},
+ {k:"voz hablar dictar microfono escribir lento",a:"Si te cuesta escribir, toca el micrófono 🎤 de tu teclado y dicta tu pregunta: el celular la convierte en texto. La app de Claude además tiene un modo de voz para conversar hablando, si tu versión lo incluye."},
+ {k:"correo mail email responder redactar carta mensaje whatsapp",a:"Para redactar un mensaje: Necesito escribir un [correo/mensaje] a [persona] sobre [tema]. Quiero sonar [amable/firme/formal]. Dame 2 versiones: una corta y una más detallada. Después pídele ajustes como \"más corto\" o \"más formal\". Lo ves completo en el Día 4."},
+ {k:"curriculum cv hoja de vida entrevista linkedin empleo trabajo nuevo buscar",a:"En el portal tienes el bono \"Currículum y entrevistas con IA\" con pedidos para: renovar tu currículum, adaptarlo a un aviso, escribir tu perfil de LinkedIn, ensayar entrevistas y responder si te dicen que eres \"demasiado grande\"."},
+ {k:"edad grande mayor viejo tarde años",a:"Nunca es tarde. La inteligencia artificial no premia al que más sabe de computadoras: premia al que sabe qué pedir, y eso es justo lo que te dan tus años de experiencia. Vas a tu ritmo y puedes repetir cada paso las veces que quieras. 💪"},
+ {k:"dinero ganar ingresos plata cobrar servicio negocio clientes extra vender",a:"El Día 7 y el bono \"Gana con IA\" te muestran 10 servicios que puedes ofrecer, cómo ponerles precio y cómo conseguir tus primeros clientes. Empieza eligiendo uno solo y ofrécelo a 5 conocidos. Los resultados dependen de tu esfuerzo y tu mercado, pero el camino está ahí."},
+ {k:"equivoca error errores inventa mentira dato incorrecto verificar",a:"Claude puede equivocarse, sobre todo con números, fechas y datos que dependen del país. Para cosas importantes, usa su respuesta como borrador y verifica. Puedes pedirle: \"¿De dónde sacaste ese dato?\" o \"Muéstrame en qué parte del documento dice eso\"."},
+ {k:"skill skills habilidad habilidades receta recetas automatizar repetir solo",a:"Para tareas que repites, crea una receta: pídele a Claude que te haga preguntas sobre la tarea y te escriba instrucciones fijas, y guárdalas en un Proyecto. Las Skills son una función más avanzada de los planes pagos; no las necesitas para este método. Está todo en el Día 6."},
+ {k:"idioma ingles traducir traduccion portugues",a:"Claude habla muchos idiomas. Para traducir: Traduce este texto al [idioma] con un tono [formal/cercano] y explícame las frases que cambiaste. Si le escribes en español, te responde en español."},
+ {k:"avance progreso guardado perdi portal acceso link enlace",a:"Tu avance se guarda en el navegador del dispositivo que usas. El enlace a tu portal está en el PDF que te llegó por correo de Hotmart (revisa también Spam o Promociones). Guárdalo en favoritos. Si perdiste el acceso, escribe a jesicanoelialeiva@gmail.com."},
+ {k:"reembolso devolucion garantia devolver",a:"Tienes 7 días de garantía desde la compra. El reembolso se pide desde tu cuenta de Hotmart, en \"Mis compras\"."},
+ {k:"diferente distinto boton no encuentro no aparece cambio",a:"Claude actualiza su aplicación seguido, así que algunos botones pueden estar en otro lugar. Pregúntale directamente: \"¿Dónde encuentro la opción de [lo que buscas] en tu aplicación?\" O sácale una captura a tu pantalla y pregúntale dónde tocar."},
+ {k:"hola buenas buen dia gracias",a:"¡Hola! 😊 Estoy aquí para ayudarte. Cuéntame en qué día del método estás o qué duda tienes."}
+];
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9ñ ]/g," ")}
+function answer(q){var w=norm(q).split(/\s+/).filter(function(x){return x.length>2}),best=null,bs=0;
+  KB.forEach(function(it){var keys=norm(it.k).split(" "),s=0;w.forEach(function(x){keys.forEach(function(k){if(k.length>2&&(x===k||(x.length>4&&k.indexOf(x)===0)||(k.length>4&&x.indexOf(k)===0)))s++})});if(s>bs){bs=s;best=it}});
+  return best?best.a:"No tengo una respuesta guardada para eso, pero tu tutor en Claude sí puede ayudarte. Copia tu pregunta, abre tu proyecto \"Mi tutor\" en Claude y pégala ahí. Si aún no lo creaste, mira la pestaña \"Tu tutor en Claude\".\n\nTambién puedes tocar uno de los temas de abajo."}
+var box=document.getElementById("msgs");
+function add(t,who){var d=document.createElement("div");d.className="m "+who;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function ask(q){if(!q.trim())return;add(q,"me");setTimeout(function(){add(answer(q),"bot")},350)}
+["¿Tengo que pagar?","¿Cómo creo un Proyecto?","Me responde cosas genéricas","¿Cómo subo un documento?","¿Es tarde para mí?","¿Cómo gano dinero con esto?","No encuentro un botón"].forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){ask(c)};document.getElementById("chips").appendChild(b)});
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("q");ask(i.value);i.value=""});
+add("¡Hola! Soy tu asistente del método Claude Trabaja por Ti. 😊\n¿En qué te ayudo? Escribe tu duda o toca un tema.","bot");
+</script>
+</body>
+</html>
