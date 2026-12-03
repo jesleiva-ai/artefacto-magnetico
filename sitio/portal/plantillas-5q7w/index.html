@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>50 Plantillas Listas · Claude Trabaja por Ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/base.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="phead"><span class="brand">CLAUDE TRABAJA POR TI</span><div class="tools" style="margin:0"><button class="tbtn" id="themeBtn">☀️ Modo claro</button><button class="tbtn" id="sizeBtn">A+ Letra más grande</button></div></div>
+  <span class="eyebrow">Hecho por ti</span>
+  <h1>50 Plantillas Listas</h1>
+  <p class="lead">Elige un documento, completa los datos que te pide y copia el pedido. Lo pegas en Claude y te devuelve el documento terminado.</p>
+  <p><a href="../">← Volver a mi portal</a></p>
+  <input class="search" id="s" placeholder="Busca: reclamo, presupuesto, renuncia, alquiler…" aria-label="Buscar plantilla">
+  <div class="tabs" id="cats"></div>
+  <div class="tgrid" id="grid"></div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox">
+  <button class="close" id="close">✕ Cerrar</button>
+  <small class="tag" id="mcat"></small>
+  <h2 id="mtitle" style="margin-top:10px"></h2>
+  <form class="form" id="mform" onsubmit="return false"></form>
+  <h3>Tu pedido listo</h3>
+  <div class="prompt" id="mout" style="white-space:pre-wrap"></div>
+  <button class="done-btn" id="mcopy">Copiar pedido</button>
+  <p style="margin-top:12px;font-size:.9rem;color:var(--muted)">Pégalo en Claude. Revisa siempre el resultado antes de enviarlo o firmarlo.</p>
+</div></div>
+
+<script>
+var T=[
+ ["Cartas y reclamos","Reclamo a una empresa","Escribe un reclamo formal a [empresa] porque [problema]. Ocurrió el [fecha] y tengo el número de reclamo [número]. Pido [solución esperada] en un plazo de [plazo]. Tono firme y respetuoso. Al final, menciona que puedo recurrir a defensa del consumidor."],
+ ["Cartas y reclamos","Carta de renuncia","Redacta una carta de renuncia para [empresa], donde trabajo como [puesto] desde [año]. Mi último día será el [fecha]. Agradece la oportunidad y ofrece ayudar en la transición. Tono cordial y profesional."],
+ ["Cartas y reclamos","Pedido de aumento","Escribe un correo a mi jefe [nombre] pidiendo una reunión para revisar mi salario. Trabajo hace [años] como [puesto] y mis logros son: [logros]. Tono seguro y respetuoso, máximo 150 palabras."],
+ ["Cartas y reclamos","Carta de recomendación","Redacta una carta de recomendación para [nombre], que trabajó conmigo como [puesto] durante [tiempo]. Destaca: [cualidades]. La firmo como [tu cargo]."],
+ ["Cartas y reclamos","Disculpa formal","Escribe una disculpa formal a [persona o cliente] por [situación]. Explica qué haremos para solucionarlo: [solución]. Tono sincero, sin excusas largas."],
+ ["Cartas y reclamos","Pedido de reembolso","Escribe un pedido de reembolso a [empresa] por [producto o servicio] comprado el [fecha] por [monto], porque [motivo]. Pide la devolución por [medio] y una respuesta en [plazo]."],
+ ["Cartas y reclamos","Nota a la escuela","Escribe una nota a la escuela de [nombre del alumno], de [grado], para [motivo: avisar ausencia, pedir reunión...]. Tono cordial y breve."],
+ ["Cartas y reclamos","Carta al consorcio o vecinos","Redacta una nota para [administración / vecinos] sobre [problema del edificio o barrio], proponiendo [solución]. Tono amable y constructivo."],
+ ["Trabajo","Informe semanal","Arma un informe semanal para [destinatario] con estos datos: [datos o notas]. Formato: resumen de 3 líneas, logros, problemas y próximos pasos."],
+ ["Trabajo","Acta de reunión","Con estas notas de la reunión del [fecha]: [notas], arma un acta con participantes, temas tratados, decisiones, tareas con responsables y fechas."],
+ ["Trabajo","Correo de seguimiento","Escribe un correo de seguimiento a [persona] sobre [tema] que quedó pendiente desde [fecha]. Recuerda lo acordado: [acuerdo]. Tono amable y concreto."],
+ ["Trabajo","Instructivo paso a paso","Convierte esta explicación de cómo hacer [tarea]: [explicación] en un instructivo numerado y claro para alguien nuevo."],
+ ["Trabajo","Presentación de 5 diapositivas","Arma el contenido de una presentación de 5 diapositivas sobre [tema] para [público]. Para cada una: título, 3 puntos y una frase para decir en voz alta."],
+ ["Trabajo","Respuesta a un cliente enojado","Un cliente escribió esto: [mensaje]. Escribe una respuesta que reconozca su malestar, explique [situación] y ofrezca [solución]. Tono calmado y profesional."],
+ ["Trabajo","Descripción de puesto","Redacta la descripción de un puesto de [puesto] para [empresa]: tareas, requisitos, qué ofrecemos. Lenguaje inclusivo y sin requisitos de edad innecesarios."],
+ ["Trabajo","Carta de presentación","Escribe una carta de presentación para el puesto de [puesto] en [empresa]. Mi experiencia: [experiencia]. Destaca por qué encajo. Máximo 200 palabras."],
+ ["Negocio","Presupuesto para un cliente","Arma un presupuesto para [cliente] por [trabajo]. Incluye: detalle de tareas, materiales, plazo de [plazo], precio total de [monto], forma de pago y validez de la oferta."],
+ ["Negocio","Propuesta comercial","Redacta una propuesta comercial de una página para [cliente] que necesita [necesidad]. Mi servicio: [servicio]. Precio: [precio]. Incluye por qué elegirme."],
+ ["Negocio","Recibo simple","Arma el texto de un recibo: recibí de [nombre] la suma de [monto] en concepto de [concepto], el día [fecha], en [ciudad]. Firma: [tu nombre]."],
+ ["Negocio","Descripción de producto","Escribe la descripción de [producto] para vender en [canal: Instagram, Mercado Libre, WhatsApp]. Características: [características]. Destaca beneficios, en 80 palabras."],
+ ["Negocio","Promoción de temporada","Crea una promoción para [fecha o temporada] en mi negocio de [rubro]. Producto o servicio: [qué]. Descuento: [descuento]. Dame el texto para redes y para WhatsApp."],
+ ["Negocio","Mensaje de cobranza","Escribe un mensaje para recordarle a [cliente] que tiene un pago pendiente de [monto] desde el [fecha]. Tono amable pero firme, con una fecha límite: [fecha límite]."],
+ ["Negocio","Respuestas frecuentes","Escribe respuestas cortas y amables a estas preguntas frecuentes de mis clientes: [preguntas]. Mi negocio es [rubro]."],
+ ["Negocio","Publicaciones de la semana","Crea 5 publicaciones para [red social] de mi negocio de [rubro] para esta semana. Temas: [temas o productos]. Cada una con inicio llamativo e invitación a escribir."],
+ ["Negocio","Respuesta a una reseña","Un cliente dejó esta reseña: [reseña]. Escribe una respuesta pública agradecida y profesional. Si es negativa, ofrece una solución: [solución]."],
+ ["Negocio","Contrato simple de servicios","Redacta un borrador de contrato simple de servicios entre [prestador] y [cliente] por [servicio], con plazo [plazo], precio [precio], forma de pago y condiciones de cancelación. Aclara que conviene revisarlo con un profesional."],
+ ["Hogar y trámites","Contrato de alquiler (borrador)","Redacta un borrador de contrato de alquiler de [tipo de inmueble] en [ciudad] entre [propietario] e [inquilino], por [plazo], con alquiler de [monto] y depósito de [monto]. Aclara que debe revisarlo un abogado según las leyes de [país]."],
+ ["Hogar y trámites","Lista para una mudanza","Arma una lista de tareas para mi mudanza del [fecha], de un [tipo de vivienda] a otro, ordenada por semanas y con lo que no debo olvidar."],
+ ["Hogar y trámites","Presupuesto familiar","Con estos ingresos [ingresos] y gastos [gastos] mensuales, arma un presupuesto familiar en tabla, marca dónde podemos ahorrar y sugiere un monto de ahorro realista."],
+ ["Hogar y trámites","Preparar un trámite","Tengo que hacer [trámite] en [país]. Explícame paso a paso qué necesito, qué documentos llevar y qué preguntar. Indica qué datos debo verificar en la web oficial."],
+ ["Hogar y trámites","Reclamo a la obra social o seguro","Escribe un reclamo a [obra social o seguro] porque [problema], con número de afiliado [número]. Pido [solución] en [plazo]. Tono formal."],
+ ["Hogar y trámites","Aviso de venta","Escribe un aviso para vender [objeto] usado, en [estado], a [precio]. Destaca lo mejor y responde de antemano las preguntas típicas."],
+ ["Hogar y trámites","Lista de compras y menú","Somos [cantidad] personas. Arma un menú de [días] días con [preferencias o restricciones] y la lista de compras ordenada por sección del supermercado."],
+ ["Hogar y trámites","Plan de viaje","Arma un plan de viaje de [días] días a [destino] para [personas], con presupuesto de [monto]. Incluye qué ver cada día, cómo moverse y consejos para personas de [edad]."],
+ ["Familia y personal","Discurso para un evento","Escribe unas palabras de [minutos] minutos para [evento] de [persona]. Quiero mencionar [recuerdos o anécdotas]. Tono [emotivo / divertido]."],
+ ["Familia y personal","Mensaje de cumpleaños","Escribe un mensaje de cumpleaños para [persona], que cumple [edad]. Nuestra relación: [relación]. Algo que la hace especial: [detalle]."],
+ ["Familia y personal","Carta para un ser querido","Ayúdame a escribir una carta para [persona] diciéndole [lo que quieres decir]. Que suene a mí: cálida y sencilla."],
+ ["Familia y personal","Condolencias","Escribe un mensaje de condolencias para [persona] por la pérdida de [quien falleció]. Breve, respetuoso y cálido."],
+ ["Familia y personal","Invitación","Escribe una invitación para [evento] el [fecha] a las [hora] en [lugar]. Tono [formal / informal] y pide confirmar asistencia antes del [fecha]."],
+ ["Familia y personal","Organizar un evento familiar","Ayúdame a organizar [evento] para [cantidad] personas el [fecha], con presupuesto de [monto]. Dame lista de tareas, compras y cronograma."],
+ ["Familia y personal","Rutina de ejercicios suave","Arma una rutina de ejercicios suave de [minutos] minutos para una persona de [edad] años que [condición: principiante, dolor de rodilla...]. Aclara que consulte a su médico."],
+ ["Familia y personal","Preparar una consulta médica","Voy al médico por [síntoma o control]. Ayúdame a ordenar lo que le voy a contar y armar 5 preguntas para hacerle. No me des diagnósticos."],
+ ["Aprender y crecer","Resumen de un libro o tema","Resume [libro o tema] en 10 puntos clave con un ejemplo práctico para cada uno, en lenguaje simple."],
+ ["Aprender y crecer","Plan para aprender algo nuevo","Quiero aprender [habilidad] en [tiempo] con [horas] por semana. Arma un plan semanal con recursos gratuitos y ejercicios."],
+ ["Aprender y crecer","Practicar un idioma","Quiero practicar [idioma]. Conversa conmigo sobre [tema] en nivel [principiante/intermedio], corrígeme con amabilidad y explícame mis errores."],
+ ["Aprender y crecer","Guía de mi oficio","Ayúdame a escribir una guía corta sobre [lo que sé hacer] para [público], con introducción, 5 pasos y errores comunes."],
+ ["Aprender y crecer","Perfil profesional","Con estos datos: [experiencia, logros, habilidades], escribe un perfil profesional de 5 líneas para LinkedIn o para presentarme a clientes."],
+ ["Aprender y crecer","Tomar una decisión","Estoy decidiendo entre [opción A] y [opción B]. Mi situación: [situación]. Arma una tabla de pros y contras, hazme 3 preguntas y dame tu recomendación."],
+ ["Aprender y crecer","Metas del año","Ayúdame a definir 3 metas para este año en [áreas: trabajo, salud, dinero...], con pasos mensuales concretos y cómo medir el avance."],
+ ["Aprender y crecer","Enseñar a otra persona","Quiero enseñarle a [persona] a [tarea]. Arma una explicación paso a paso, paciente y con ejemplos, para alguien que [nivel]."]
+];
+var cats=["Todas"].concat(T.map(function(t){return t[0]}).filter(function(v,i,a){return a.indexOf(v)===i})),cur="Todas";
+var cb=document.getElementById("cats"),grid=document.getElementById("grid"),s=document.getElementById("s");
+cats.forEach(function(c){var b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=function(){cur=c;render()};cb.appendChild(b)});
+function norm(x){return x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function render(){cb.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.textContent===cur)});grid.innerHTML="";var q=norm(s.value||"");
+  T.forEach(function(t,i){if(cur!=="Todas"&&t[0]!==cur)return;if(q&&norm(t[1]+" "+t[2]).indexOf(q)<0)return;
+    var b=document.createElement("button");b.type="button";b.className="tcard";b.innerHTML="<small></small><b></b>";b.querySelector("small").textContent=t[0];b.querySelector("b").textContent=(i+1)+". "+t[1];b.onclick=function(){open(i)};grid.appendChild(b)})}
+s.addEventListener("input",render);render();
+var M=document.getElementById("modal"),F=document.getElementById("mform"),O=document.getElementById("mout"),act=null;
+function open(i){act=T[i];document.getElementById("mcat").textContent=act[0];document.getElementById("mtitle").textContent=act[1];F.innerHTML="";
+  var fields=[];act[2].replace(/\[([^\]]+)\]/g,function(_,f){if(fields.indexOf(f)<0)fields.push(f)});
+  fields.forEach(function(f,j){var l=document.createElement("label");l.textContent=f.charAt(0).toUpperCase()+f.slice(1);var inp=document.createElement("input");inp.id="f"+j;inp.dataset.f=f;inp.placeholder="Escribe aquí";l.appendChild(inp);F.appendChild(l)});
+  fill();M.hidden=false;var first=F.querySelector("input");if(first)first.focus()}
+function fill(){var t=act[2];F.querySelectorAll("input").forEach(function(inp){if(inp.value.trim())t=t.split("["+inp.dataset.f+"]").join(inp.value.trim())});O.textContent=t}
+F.addEventListener("input",fill);
+document.getElementById("close").onclick=function(){M.hidden=true};
+M.addEventListener("click",function(e){if(e.target===M)M.hidden=true});
+document.getElementById("mcopy").onclick=function(){copyText(O.textContent,this)};
+</script>
+</body>
+</html>
