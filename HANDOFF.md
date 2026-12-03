@@ -46,6 +46,11 @@ Netlify: sitio `claude-trabaja-por-ti` (id `a460fafc-b896-4bc5-af5f-4a12cf6cf858
 Total: US$ 54,45 gastados · 82 clics · 68 visitas a la landing · 26 inicios de pago · **1 venta** (Guatemala).
 Diagnóstico: anuncios y landing andan muy bien (38% de visitas inician pago); se pierde casi todo en el checkout. Casi nadie deja su correo → se van al ver el checkout.
 
+## Decisión 3/12: mudar de plataforma
+Jesica decide dejar Hotmart y mudar "Claude Trabaja por Ti" a otra plataforma de checkout (el mentor señaló el checkout de Hotmart como el problema). Nombre de la plataforma por confirmar ("Overmart" según ella; no se encontró con ese nombre, pedir link).
+Checklist para elegirla: cobro en MX/CO/CL/PE/US con medios locales y PayPal; precio final sin impuestos sorpresa; order bumps + upsell 1 clic; píxel Meta con API de conversiones; entrega automática; pago a Argentina y comisión; recuperación de carritos.
+Al mudar: crear los 5 productos (textos en `entregables/extras/COPY-HOTMART.txt`), cambiar links de checkout en `sitio/index.html`, `sitio/portal/` y `sitio/oferta-especial/`, redeploy en Netlify, verificar píxel, bajar presupuesto a US$ 20 y reactivar priorizando A4 Rol / A2 Edad (solo con ok de Jesica).
+
 ## Actualización 3/12
 - "Incluir impuesto" activado en los 5 productos (verificado IVA incluido en MX y CL).
 - 2/12 se subió a US$ 50: 52 visitas, 7 inicios de pago, 1 venta con bump (EE. UU., vino de A4 Rol). A1 Inventario gastó US$ 50 sin ventas.
