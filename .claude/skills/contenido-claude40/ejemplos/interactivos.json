@@ -1,0 +1,37 @@
+[
+{ "id":"i01-encuesta-que-te-frena", "slides":[
+ {"t":"poll","tema":"noche","tag":"Encuesta","h":"¿Qué te frena *más* para usar la IA?","opts":["Miedo a equivocarme o “romper algo”","No sé por dónde empezar","Creo que no es para mi edad","No tengo tiempo para aprender"],"ask":"Comenta tu letra 👇 A, B, C o D"}
+]},
+{ "id":"i02-quiz-cual-pedido", "slides":[
+ {"t":"cover","tema":"durazno","tag":"Quiz","h":"¿Cuál pedido da *mejor* resultado?","hand":"Responde antes de deslizar 😉","swipe":true},
+ {"t":"poll","tema":"crema","h":"Quieres vender más tortas por WhatsApp","opts":["“Dame ideas para vender tortas”","“Tengo una pastelería en mi barrio. Dame 5 mensajes cortos y cálidos para clientas que no compran hace 2 meses.”"],"ask":"¿A o B? Comenta y desliza →"},
+ {"t":"reveal","tema":"noche","ans":"B","h":"Porque le diste *contexto*","b":"Quién eres, a quién le hablas y cómo lo quieres.<br>Con la A te dará ideas genéricas. Con la B, mensajes listos para enviar hoy."},
+ {"t":"cta","tema":"durazno","h":"¿Acertaste?","s":"Cuéntame en los comentarios 👇"}
+]},
+{ "id":"i03-cuantas-te-pasan", "slides":[
+ {"t":"check","tema":"crema","tag":"¿Cuántas te pasan?","h":"Claude te puede ayudar si…","items":["Tardas mucho en contestar correos","Tienes una idea de negocio guardada hace años","Te cuesta escribir publicaciones","Pierdes tiempo armando listas o presupuestos","Sientes que “te quedaste atrás” con la tecnología"],"ask":"Comenta cuántas marcaste: 0 a 5"}
+]},
+{ "id":"i04-le-pedi-esto-a-claude", "slides":[
+ {"t":"cover","tema":"noche","tag":"Experimento","h":"Le pedí a Claude que me ayudara con *un cliente difícil*","s":"Mira lo que respondió 👉","swipe":true},
+ {"t":"chat","tema":"crema","user":"Una clienta me pide descuento por tercera vez. No quiero perderla, pero tampoco regalar mi trabajo. ¿Qué le respondo? Tono amable."},
+ {"t":"chat","tema":"crema","user":"…¿Qué le respondo? Tono amable.","claude":"Podrías decirle: “¡Gracias por confiar siempre en mí! 💛 Mis precios ya están ajustados para darte la mejor calidad. Lo que sí puedo ofrecerte es [un detalle extra] en tu próximo pedido.” Así valoras la relación sin bajar tu precio."},
+ {"t":"cta","tema":"durazno","h":"¿Tú lo hubieras respondido *así?*","s":"Sí 👍 o No 👎 en los comentarios"}
+]},
+{ "id":"i05-esto-o-aquello", "slides":[
+ {"t":"versus","h":"¿Tú cómo lo usas?","left":{"t":"Como Google","b":"Escribo 3 palabras y espero que adivine."},"right":{"t":"Como asistente","b":"Le cuento mi situación y le pido algo concreto."}},
+ {"t":"text","tema":"noche","h":"Si eres del lado *izquierdo*…","b":"No pasa nada, casi todos empezamos así.<br><br>Solo agrega <em>una frase de contexto</em> a tu próximo pedido y mira la diferencia."}
+]},
+{ "id":"i06-bingo", "slides":[
+ {"t":"bingo","tema":"noche","tag":"Bingo","h":"Bingo +40 con la IA","cells":["“Eso es para jóvenes”","Le pedí ayuda a mi hijo/a","Probé una vez y no volví","Pensé que era pago","LIBRE","Me dio miedo escribirle","No sé qué preguntarle","Me sorprendió lo que hizo","Ya la uso todos los días"],"ask":"¿Cuántas casillas marcaste? 👇"}
+]},
+{ "id":"i07-mito-o-verdad", "slides":[
+ {"t":"cover","tema":"crema","tag":"Mito o verdad","h":"3 cosas que escuchaste sobre la IA","hand":"Adivina antes de deslizar","swipe":true},
+ {"t":"myth","tema":"noche","stamp":"MITO","h":"“Hay que saber programar”","b":"Le escribes en español, como en un chat. Si sabes mandar un WhatsApp, sabes usar Claude."},
+ {"t":"myth","tema":"noche","stamp":"MITO","h":"“Lo que hace es de mala calidad”","b":"Depende de cómo se lo pides. Con buen contexto, el primer borrador ya sirve, y tú lo ajustas."},
+ {"t":"myth","tema":"durazno","stamp":"VERDAD","h":"“Hay que revisar lo que escribe”","b":"Siempre. Ahí entra *tu experiencia*: tú sabes si está bien. Es tu ayudante, no tu jefe."},
+ {"t":"cta","tema":"crema","h":"¿Cuántas *adivinaste?*","s":"0, 1, 2 o 3 en los comentarios 👇"}
+]},
+{ "id":"i08-completa-la-frase", "slides":[
+ {"t":"blank","tema":"durazno","tag":"Completa la frase","h":"Si Claude hiciera *una* tarea por mí cada semana, sería…","hand":"Te leo en los comentarios ✍️"}
+]}
+]
