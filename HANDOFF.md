@@ -38,7 +38,7 @@ Netlify: sitio `claude-trabaja-por-ti` (id `a460fafc-b896-4bc5-af5f-4a12cf6cf858
 ## Meta
 - Cuenta publicitaria: CUENTA PUBLICITARIA 01 (`2043795862912893`, USD). Página: "Claude para +40" (`1485245444670680`), sin Instagram propio.
 - Píxel: "Claude Trabaja por Ti" `1012941831874693` (web en la landing + en Hotmart con API de conversiones y token configurado).
-- Campaña: "CTPT · Cash Trap CBO · Ventas" `120250381434450491`, ACTIVA, US$ 20/día CBO, objetivo Compra.
+- Campaña: "CTPT · Cash Trap CBO · Ventas" `120250381434450491`, **PAUSADA el 3/12 con ok de Jesica**, presupuesto quedó en US$ 50/día CBO (bajarlo antes de reactivar), objetivo Compra.
 - Conjunto `120250381435170491`: Advantage+ abierto, edad 40-65 sugerida, 13 países LATAM + EE. UU. (España sacada).
 - 6 anuncios: A1 Inventario (el que más gasta), A2 Edad (muy buen CTR el 1/12), A3 Ritmo, A4 Rol, A5 Ingresos, A6 Carrusel.
 
@@ -46,7 +46,13 @@ Netlify: sitio `claude-trabaja-por-ti` (id `a460fafc-b896-4bc5-af5f-4a12cf6cf858
 Total: US$ 54,45 gastados · 82 clics · 68 visitas a la landing · 26 inicios de pago · **1 venta** (Guatemala).
 Diagnóstico: anuncios y landing andan muy bien (38% de visitas inician pago); se pierde casi todo en el checkout. Casi nadie deja su correo → se van al ver el checkout.
 
-## Pendiente inmediato (en este orden)
+## Actualización 3/12
+- "Incluir impuesto" activado en los 5 productos (verificado IVA incluido en MX y CL).
+- 2/12 se subió a US$ 50: 52 visitas, 7 inicios de pago, 1 venta con bump (EE. UU., vino de A4 Rol). A1 Inventario gastó US$ 50 sin ventas.
+- Total 29/11–3/12: US$ 115 gastados, 2 ventas (~US$ 50 brutos), ~35 inicios de pago. Cuello de botella: de inicio de pago a compra (~6%).
+- Campaña pausada. Próximo: revisar "Dinero Perdido" en Hotmart, hacer opcional el celular del checkout, reactivar luego con US$ 20 priorizando A4 Rol.
+
+## Pendiente inmediato (en este orden, versión 1/12)
 1. **Activar "Incluir impuesto"** en los 5 productos de Hotmart (Fijación de precios → ⋮ → Editar). Hotmart sumaba impuestos al precio y el comprador veía más que US$ 19,99. Es la sospecha principal del abandono.
 2. Revisar en Hotmart → Ventas → **"Dinero Perdido"** (rechazados / pendientes / abandonos) y ver el checkout desde el celular.
 3. Decisión de campaña: si no hay otra venta para la mañana del 2/12, proponer pausar hasta arreglar el checkout (regla del hyperflujo: 2 días en pérdida → revisar). No pausar sin su ok.
