@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Claude en tu Celular · Claude Trabaja por Ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/base.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="phead"><span class="brand">CLAUDE TRABAJA POR TI</span><div class="tools" style="margin:0"><button class="tbtn" id="themeBtn">☀️ Modo claro</button><button class="tbtn" id="sizeBtn">A+ Letra más grande</button></div></div>
+  <span class="eyebrow">Guía práctica</span>
+  <h1>Claude en tu Celular</h1>
+  <p class="lead">Tu asistente en el bolsillo: háblale en vez de escribir, sácale fotos a los papeles y úsalo en el supermercado, en el médico o de viaje.</p>
+  <p><a href="../">← Volver a mi portal</a></p>
+  <div class="tabs">
+    <button data-tab="instalar">📲 Instalar</button>
+    <button data-tab="voz">🎤 Hablarle</button>
+    <button data-tab="fotos">📷 Fotos</button>
+    <button data-tab="dia">🛒 En tu día</button>
+    <button data-tab="comodo">🔤 Más cómodo</button>
+  </div>
+
+  <section class="tab" id="t-instalar">
+    <h2>Instala la app en 3 minutos</h2>
+    <h3>Si tienes Android</h3>
+    <ol><li>Abre <b>Play Store</b> (el triángulo de colores).</li><li>Toca la lupa y escribe <b>Claude</b>.</li><li>Elige la app de <b>Anthropic</b> y toca <b>Instalar</b>.</li></ol>
+    <h3>Si tienes iPhone</h3>
+    <ol><li>Abre <b>App Store</b> (la "A" azul).</li><li>Toca <b>Buscar</b> y escribe <b>Claude</b>.</li><li>Elige la app de <b>Anthropic</b> y toca <b>Obtener</b>.</li></ol>
+    <div class="box warn"><b>Cuidado con las copias:</b> instala solo la app cuyo desarrollador es <b>Anthropic</b>. Hay apps parecidas que no son oficiales.</div>
+    <h3>Entra con tu cuenta</h3>
+    <p>Abre la app y entra con el mismo correo que usas en la computadora. Así ves tus conversaciones y Proyectos en los dos lugares.</p>
+    <label class="check"><input type="checkbox">Instalé la app oficial y entré con mi cuenta.</label>
+  </section>
+
+  <section class="tab" id="t-voz">
+    <h2>Háblale en vez de escribir</h2>
+    <h3>Opción 1: el micrófono del teclado (funciona siempre)</h3>
+    <ol><li>Toca el cuadro donde se escribe.</li><li>En el teclado, toca el <b>micrófono 🎤</b>.</li><li>Habla con calma. El celular escribe por ti.</li><li>Revisa el texto y toca enviar.</li></ol>
+    <div class="box tip"><b>Truco:</b> puedes decir "punto", "coma" o "nueva línea" y el teclado los agrega.</div>
+    <h3>Opción 2: conversar con la voz</h3>
+    <p>La app de Claude tiene un modo de voz para conversar hablando y escuchar las respuestas. Si tu versión lo incluye, verás un ícono de sonido o de ondas cerca del cuadro de texto. Tócalo y habla como en una llamada.</p>
+    <div class="prompt"><span class="lbl">Prueba esto hablando</span>Hola Claude. Estoy probando hablarte con la voz. Contame en 3 frases cortas qué puedo pedirte cuando estoy fuera de casa.</div>
+    <label class="check"><input type="checkbox">Le dicté un mensaje con el micrófono.</label>
+  </section>
+
+  <section class="tab" id="t-fotos">
+    <h2>Sácale fotos a los papeles</h2>
+    <ol><li>En el cuadro de texto, toca el <b>"+"</b> o el <b>clip 📎</b>.</li><li>Elige <b>Cámara</b> para sacar la foto en el momento, o <b>Fotos</b> para elegir una que ya tienes.</li><li>Escribe o dicta qué quieres saber.</li></ol>
+    <h3>Para que salga bien</h3>
+    <ul><li>Buena luz, sin sombra de tu mano.</li><li>El papel completo y derecho en la foto.</li><li>Si es largo, saca varias fotos y súbelas juntas.</li></ul>
+    <div class="prompt"><span class="lbl">Factura o boleta</span>Explícame esta factura: cuánto debo pagar, hasta cuándo y si hay algún cargo raro.</div>
+    <div class="prompt"><span class="lbl">Receta o indicación médica</span>Pásame en limpio esta indicación en letra clara y ordenada por horario. No cambies nada de lo que dice; si algo no se lee bien, avísame para que lo consulte.</div>
+    <div class="prompt"><span class="lbl">Carta o notificación</span>Explícame esta carta en palabras simples y dime si tengo que hacer algo y antes de qué fecha.</div>
+    <div class="box warn">Ten cuidado con lo que fotografías: evita documentos con números de tarjeta o contraseñas.</div>
+  </section>
+
+  <section class="tab" id="t-dia">
+    <h2>Claude en tu día a día</h2>
+    <h3>🛒 En el supermercado</h3>
+    <div class="prompt"><span class="lbl">Comparar precios</span>Estoy en el supermercado. Un paquete de [producto] de [tamaño 1] cuesta [precio 1] y otro de [tamaño 2] cuesta [precio 2]. ¿Cuál conviene más?</div>
+    <div class="prompt"><span class="lbl">Cocinar con lo que hay</span>Le saco foto a mi heladera. ¿Qué puedo cocinar hoy para [personas], fácil y en menos de 40 minutos?</div>
+    <h3>🩺 Antes de ir al médico</h3>
+    <div class="prompt"><span class="lbl">Ordenar lo que vas a contar</span>Voy al médico por [motivo]. Ayúdame a ordenar en 5 puntos lo que le voy a contar y dame 3 preguntas para hacerle. No me des diagnósticos.</div>
+    <h3>✈️ De viaje</h3>
+    <div class="prompt"><span class="lbl">Traducir un cartel o menú</span>Te mando la foto de un cartel o menú. Tradúcelo al español y explícame lo que no se entienda.</div>
+    <div class="prompt"><span class="lbl">Organizar el día</span>Estoy en [ciudad] y tengo [horas] libres. Proponme un recorrido tranquilo, con lugares para sentarme y comer cerca.</div>
+    <h3>🏦 Trámites y bancos</h3>
+    <div class="prompt"><span class="lbl">Entender un mensaje del banco</span>Me llegó este mensaje del banco: [pega el mensaje]. ¿Qué significa? ¿Podría ser una estafa? Dime cómo verificarlo sin tocar ningún enlace.</div>
+    <div class="box tip"><b>Contra las estafas:</b> si un mensaje te pide datos, claves o pagos urgentes, pregúntale a Claude antes de responder. Y nunca compartas códigos que te lleguen por SMS.</div>
+  </section>
+
+  <section class="tab" id="t-comodo">
+    <h2>Hazlo más cómodo para tus ojos</h2>
+    <h3>Letra más grande en todo el celular</h3>
+    <ul><li><b>Android:</b> Ajustes → Pantalla → Tamaño de fuente (o Accesibilidad → Tamaño de la letra).</li><li><b>iPhone:</b> Ajustes → Pantalla y brillo → Tamaño del texto.</li></ul>
+    <h3>Acceso directo a tu portal</h3>
+    <ul><li><b>Android (Chrome):</b> abre tu portal, toca los 3 puntos ⋮ → "Agregar a la pantalla principal".</li><li><b>iPhone (Safari):</b> abre tu portal, toca compartir (el cuadrado con flecha) → "Agregar a inicio".</li></ul>
+    <h3>Que Claude te responda corto</h3>
+    <div class="prompt"><span class="lbl">Pega esto en tus preferencias</span>Estoy leyendo desde el celular. Respóndeme con frases cortas, máximo 6 líneas, y usa listas numeradas cuando haya pasos.</div>
+    <label class="check"><input type="checkbox">Agrandé la letra de mi celular.</label>
+    <label class="check"><input type="checkbox">Agregué mi portal a la pantalla de inicio.</label>
+  </section>
+</div>
+</body>
+</html>

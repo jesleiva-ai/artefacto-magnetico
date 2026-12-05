@@ -1,0 +1,43 @@
+DATOS COMUNES PARA LOS 4 PRODUCTOS
+Formato: eBook · Idioma: Español · País principal: Estados Unidos · Moneda: USD · Pago único · Garantía: 7 días
+Soporte: jesicanoelialeiva@gmail.com
+
+==================================================
+1) TUTOR PERSONAL IA  (order bump)  ·  USD 9,99
+Imagen: hotmart-tutor-personal-ia-600.png
+Archivo: acceso-tutor-personal-ia.pdf
+Descripción:
+Tu acompañamiento uno a uno para aprender a usar Claude, disponible las 24 horas. Incluye un asistente que responde tus dudas al instante, las instrucciones para crear tu propio tutor dentro de Claude, un plan de 30 días de práctica guiada y una guía para destrabarte cuando algo no sale. Pensado para mayores de 40.
+Texto corto para el order bump:
+¡Sí, quiero mi Tutor Personal IA! Dudas resueltas al instante, las 24 horas, y un plan de 30 días para no abandonar. Solo USD 9,99.
+
+==================================================
+2) 50 PLANTILLAS LISTAS  (order bump)  ·  USD 9,99
+Imagen: hotmart-50-plantillas-listas-600.png
+Archivo: acceso-50-plantillas-listas.pdf
+Descripción:
+50 plantillas listas para que Claude te arme documentos en minutos: cartas formales, reclamos, presupuestos, recibos, actas, contratos simples, trámites, mensajes familiares y más. Eliges la plantilla, completas tus datos y copias el pedido. Con buscador y categorías, fácil de usar desde el celular o la computadora.
+Texto corto para el order bump:
+¡Agrégame las 50 Plantillas Listas! Cartas, reclamos, presupuestos y más: completas 3 datos y Claude te arma el documento. Solo USD 9,99.
+
+==================================================
+3) CLAUDE EN TU CELULAR  (order bump)  ·  USD 9,99
+Imagen: hotmart-claude-en-tu-celular-600.png
+Archivo: acceso-claude-en-tu-celular.pdf
+Descripción:
+Guía paso a paso para usar Claude desde tu teléfono: instalar la app oficial, hablarle con la voz en vez de escribir, sacarle fotos a facturas y papeles para que te los explique, usarlo en el supermercado, antes del médico o de viaje, y protegerte de estafas. Con consejos para leer más cómodo.
+Texto corto para el order bump:
+¡Sí, quiero usar Claude desde mi celular! Háblale con la voz, sácale fotos a tus papeles y úsalo en tu día a día. Solo USD 9,99.
+
+==================================================
+4) TU PRIMER SERVICIO CON IA  (upsell)  ·  USD 34,90
+Imagen: hotmart-tu-primer-servicio-con-ia-600.png
+Archivo: acceso-tu-primer-servicio-con-ia.pdf
+Descripción:
+Sistema de 30 días para pasar de la idea a tu primer cliente pago usando inteligencia artificial. Incluye un test para elegir el servicio ideal según tu experiencia, una calculadora de precios con 3 paquetes, 10 mensajes listos para conseguir clientes, propuesta comercial, cómo cobrar, cómo entregar con Claude y un plan semana a semana. Los resultados dependen de cada persona.
+Título para la página de upsell:
+Espera: convierte lo que aprendiste en tu primer ingreso
+Texto para la página de upsell:
+Ya sabes usar Claude. Ahora usa esa ventaja para ganar dinero. Con el sistema de 30 días eliges qué servicio ofrecer según tu experiencia, le pones precio con la calculadora, consigues tus primeros clientes con 10 mensajes listos y entregas tu trabajo con ayuda de Claude. Esta oferta aparece solo ahora, una única vez, por USD 34,90. Tu compra anterior ya es tuya: esto es un agregado opcional.
+Botón SÍ: Sí, quiero mi primer servicio con IA
+Botón NO: No, gracias, prefiero seguir solo con mi guía
