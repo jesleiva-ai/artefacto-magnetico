@@ -46,6 +46,14 @@ Netlify: sitio `claude-trabaja-por-ti` (id `a460fafc-b896-4bc5-af5f-4a12cf6cf858
 Total: US$ 54,45 gastados · 82 clics · 68 visitas a la landing · 26 inicios de pago · **1 venta** (Guatemala).
 Diagnóstico: anuncios y landing andan muy bien (38% de visitas inician pago); se pierde casi todo en el checkout. Casi nadie deja su correo → se van al ver el checkout.
 
+## Estado 5/12: migrado a Overmart (cobro con Whop)
+- Público nuevo: hispanos con ingresos en dólares. Productos cargados por Jesica en Overmart; textos en `overmart/PRODUCTOS-OVERMART.md`.
+- Píxel 1012941831874693 + token de API de conversiones cargados en Overmart.
+- Checkout principal: https://whop.com/checkout/ch_oMthLGterpbqie7/ (sin `?session=`).
+- Landing sin menciones a Hotmart, publicada en Netlify (misma URL de los anuncios) y en Overmart (`overmart/landing/index.html`).
+- Meta: conjunto renombrado "CTPT · Abierto 40+ · Español US + CA" (US + CA, idioma español, 40-65 sugerido, Advantage+). Presupuesto US$ 35/día. A1 Inventario pausado. Activación programada para 00:00 ART del 6/12 (pedido por Jesica).
+- Pendiente: bumps y upsell en Overmart (links para el portal `sitio/portal/` y `sitio/oferta-especial/`, que aún apuntan a Hotmart), compra de prueba, Instagram + 5 posts de `organico/`, Microsoft Clarity.
+
 ## Decisión 3/12: mudar de plataforma
 Jesica decide dejar Hotmart y mudar "Claude Trabaja por Ti" a otra plataforma de checkout (el mentor señaló el checkout de Hotmart como el problema). Nombre de la plataforma por confirmar ("Overmart" según ella; no se encontró con ese nombre, pedir link).
 Checklist para elegirla: cobro en MX/CO/CL/PE/US con medios locales y PayPal; precio final sin impuestos sorpresa; order bumps + upsell 1 clic; píxel Meta con API de conversiones; entrega automática; pago a Argentina y comisión; recuperación de carritos.
