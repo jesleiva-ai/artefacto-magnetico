@@ -1,0 +1,13 @@
+{
+  "tema": "pop",
+  "escenas": [
+    {"dur": 2.0, "fondo": {"imagen": "img/e1.png"}, "textos": [{"tipo": "serif", "texto": "Te dijeron…", "x": 0.5, "y": 0.2, "t": 0.15}]},
+    {"dur": 2.2, "fondo": {"imagen": "img/e2.png"}, "textos": [{"tipo": "palabra", "texto": "que la IA es\npara jóvenes", "x": 0.5, "y": 0.22, "tam": 124, "t": 0.15}]},
+    {"dur": 1.5, "fondo": {"imagen": "img/e3.png", "zoom": 0.14}, "trans": "flash", "energia": 3, "textos": [{"tipo": "bloque", "texto": "MENTIRA.", "color": "#FFFFFF", "x": 0.5, "y": 0.24, "tam": 190, "t": 0.1}]},
+    {"dur": 1.4, "fondo": {"imagen": "img/e4.png"}, "textos": [{"tipo": "palabra", "texto": "Experiencia.", "x": 0.5, "y": 0.2, "t": 0.1}]},
+    {"dur": 1.4, "fondo": {"imagen": "img/e5.png"}, "textos": [{"tipo": "palabra", "texto": "Criterio.", "x": 0.5, "y": 0.2, "t": 0.1}]},
+    {"dur": 1.4, "fondo": {"imagen": "img/e6.png"}, "textos": [{"tipo": "palabra", "texto": "Visión.", "x": 0.5, "y": 0.2, "t": 0.1}]},
+    {"dur": 2.3, "fondo": {"color": "#F3F3F1"}, "textos": [{"tipo": "serif", "texto": "Tú ya tienes\nlo difícil.", "color": "#1E3FD8", "x": 0.5, "y": 0.5, "tam": 140, "t": 0.2}]},
+    {"dur": 2.8, "fondo": {"imagen": "img/e8.png", "zoom": 0.08}, "trans": "flash", "energia": 3, "textos": [{"tipo": "pixel", "texto": "ESCRIBEME\nCLAUDE", "x": 0.5, "y": 0.8, "tam": 82, "t": 0.3}, {"tipo": "marca", "texto": "Sara · @claudemas40", "x": 0.5, "y": 0.92, "tam": 60, "t": 1.1}]}
+  ]
+}

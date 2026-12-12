@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:AN;src:url(fonts/Anton.woff2)}
+@font-face{font-family:PF;src:url(fonts/Playfair-900.woff2)}
+@font-face{font-family:PFI;src:url(fonts/Playfair-400i.woff2)}
+@font-face{font-family:SE;src:url(fonts/SpecialElite.woff2)}
+@font-face{font-family:VT;src:url(fonts/VT323.woff2)}
+@font-face{font-family:AB;src:url(fonts/ArchivoBlack.woff2)}
+@font-face{font-family:IL;src:url(fonts/Inter-300.woff2)}
+@font-face{font-family:IB;src:url(fonts/Inter-700.woff2)}
+@font-face{font-family:PS;src:url(fonts/PressStart2P.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:var(--W);height:var(--H);background:#000;overflow:hidden}
+:root{--W:1080px;--H:1920px}
+#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#000}
+.L{position:absolute;inset:0}
+#bgwrap{overflow:hidden}
+#bg,#bgblur{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#bgblur{filter:blur(40px) brightness(.5);transform:scale(1.15)}
+#col{opacity:0}
+#tx{pointer-events:none}
+.t{position:absolute;left:0;top:0;transform-origin:50% 50%;white-space:pre;text-align:center;will-change:transform,opacity}
+canvas{position:absolute;inset:0}
+#flash{background:#fff;opacity:0}
+#vig{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#scan{opacity:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 5px)}
+/* --- collage --- */
+.titular{font-family:AN;color:#F4F1EA;letter-spacing:-.005em;line-height:.98;text-transform:uppercase;text-shadow:0 0 18px rgba(255,255,255,.18),0 6px 30px rgba(0,0,0,.6)}
+.revista{font-family:PF;letter-spacing:.01em;line-height:1.02;text-transform:uppercase}
+.revista span{display:inline-block;margin:0 .14em}
+.maquina{font-family:SE;color:#F4F1EA;line-height:1.25;text-shadow:0 0 10px rgba(255,255,255,.35)}
+.terminal{font-family:VT;color:#45FF77;line-height:1;text-shadow:0 0 12px rgba(69,255,119,.85),0 0 40px rgba(69,255,119,.45)}
+.firma{font-family:PFI;color:#F4F1EA;line-height:1.05}
+.cur{display:inline-block;background:currentColor;width:.5em;height:.9em;vertical-align:-.08em;margin-left:.05em}
+/* --- epoca --- */
+.sticker{font-family:AB;color:#111;padding:.18em .42em .22em;border-radius:.12em;box-shadow:0 .08em .2em rgba(0,0,0,.45);line-height:1}
+.etiqueta{font-family:IB;color:#fff;background:rgba(10,10,12,.72);padding:.35em .7em;border-radius:.6em;line-height:1.15}
+/* --- pop --- */
+.palabra{font-family:IL;color:#fff;letter-spacing:-.02em;line-height:1}
+.serif{font-family:PFI;color:#fff;line-height:1}
+.pixel{font-family:PS;color:#FFD24A;line-height:1.35;text-shadow:.12em .12em 0 #3a2a00}
+.bloque{font-family:AB;line-height:1;letter-spacing:-.01em}
+.marca{font-family:IB;color:#fff;letter-spacing:.04em}
+</style></head>
+<body><div id="stage">
+<div class="L" id="col"></div>
+<div class="L" id="bgwrap"><img id="bgblur"><img id="bg"></div>
+<canvas id="fx"></canvas>
+<div class="L" id="tx"></div>
+<div class="L" id="scan"></div>
+<canvas id="grain"></canvas>
+<div class="L" id="vig"></div>
+<div class="L" id="flash"></div>
+</div>
+<script>window.DATA=__DATA__;</script>
+<script src="motor.js"></script>
+</body></html>
