@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Julia E. Klingler · Centro de la Visión · Esperanza, Santa Fe</title>
+<meta name="description" content="Centro de la Visión, Dra. Julia E. Klingler. Oftalmología clínica y quirúrgica en Esperanza, Santa Fe: glaucoma, cataratas, cirugía láser, córnea y retina. Pedí tu turno online.">
+<meta property="og:title" content="Centro de la Visión · Dra. Julia E. Klingler">
+<meta property="og:description" content="Oftalmología clínica y quirúrgica en Esperanza. Pedí tu turno online.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- SEO local: Google usa esto para mostrar el consultorio en mapas y búsquedas. Editar datos. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Physician","name":"Dra. Julia E. Klingler","alternateName":"Centro de la Visión","medicalSpecialty":"Ophthalmology",
+"address":{"@type":"PostalAddress","streetAddress":"General Belgrano 1729","postalCode":"S3080","addressLocality":"Esperanza","addressRegion":"Santa Fe","addressCountry":"AR"},
+"telephone":"+543496429692","email":"centrodelavisionesperanza@yahoo.com.ar",
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:30","closes":"19:00"}]}
+</script>
+
+<style>
+/* ============ PERSONALIZAR AQUÍ: colores ============ */
+:root{
+  --ink:#0e2a2f;          /* texto principal */
+  --deep:#0b3b40;         /* verde petróleo profundo */
+  --accent:#1e8c8a;       /* turquesa */
+  --accent-2:#6fd0c4;     /* turquesa claro */
+  --gold:#c8a15a;         /* detalle cálido */
+  --bg:#f6f4ef;           /* crema */
+  --card:#ffffff;
+  --muted:#5d7377;
+  --line:rgba(14,42,47,.1);
+  --r:20px;
+  --shadow:0 20px 60px -20px rgba(11,59,64,.25);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+h2{font-size:clamp(32px,4.4vw,52px);margin-bottom:18px}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
+.center{text-align:center}.center .lead{margin:0 auto}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:.3s;font-family:inherit}
+.btn-primary{background:var(--deep);color:#fff;box-shadow:0 10px 30px -8px rgba(11,59,64,.6)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--accent);box-shadow:0 16px 36px -8px rgba(30,140,138,.6)}
+.btn-ghost{background:transparent;color:var(--deep);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--deep);background:#fff}
+
+#delay{position:fixed;top:0;left:0;right:0;z-index:80;background:#fbb63b;color:#3a2a00;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
+body.has-delay nav{top:38px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:16px 0;transition:.4s}
+nav.scrolled{background:rgba(246,244,239,.85);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--deep);display:flex;align-items:center;gap:10px}
+.logo i{width:9px;height:9px;border-radius:50%;background:#f25c66;box-shadow:13px -3px 0 #a9aaa9,26px 0 0 #fbb63b;display:block;margin-right:28px;flex:none}
+nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:500}
+nav ul a{opacity:.75;transition:.2s}nav ul a:hover{opacity:1;color:var(--accent)}
+nav .btn{padding:11px 22px;font-size:14px;white-space:nowrap}
+.logo span{white-space:nowrap}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;background:
+ radial-gradient(1200px 600px at 85% 20%,rgba(111,208,196,.35),transparent 60%),
+ radial-gradient(800px 500px at 0% 100%,rgba(200,161,90,.18),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(36px,4.8vw,60px);margin-bottom:24px;color:var(--deep)}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero p.lead{margin-bottom:34px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.trust{display:flex;gap:34px;flex-wrap:wrap}
+.trust b{display:block;font-family:'Fraunces',serif;font-size:34px;color:var(--deep);font-weight:500}
+.trust span{font-size:13px;color:var(--muted)}
+.eye-box{position:relative;aspect-ratio:1;max-width:520px;margin-left:auto;width:100%}
+.eye-box canvas{width:100%;height:100%;display:block}
+.eye-box .chip{position:absolute;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);padding:12px 18px;border-radius:16px;font-size:13px;font-weight:500;box-shadow:var(--shadow);animation:float 6s ease-in-out infinite}
+.eye-box .c1{top:8%;left:-4%}.eye-box .c2{bottom:12%;right:-2%;animation-delay:-3s}
+.chip b{color:var(--accent)}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* servicios */
+.services{background:#fff}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.card{background:var(--bg);border-radius:var(--r);padding:34px;border:1px solid var(--line);transition:.4s;transform-style:preserve-3d;will-change:transform}
+.card:hover{background:#fff;box-shadow:var(--shadow);border-color:transparent}
+.card .ic{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--deep),var(--accent));display:grid;place-items:center;margin-bottom:22px;color:#fff;font-size:24px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{color:var(--muted);font-size:15px}
+
+/* sobre mí */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(160deg,var(--deep),var(--accent) 70%,var(--accent-2));position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.portrait::before{content:"FOTO DE LA DOCTORA\A (reemplazar por foto real)";white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.7);font-size:13px;letter-spacing:.1em}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about ul{list-style:none;margin:28px 0 36px;display:grid;gap:14px}
+.about li{display:flex;gap:14px;align-items:flex-start}
+.about li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-2);color:var(--deep);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+
+/* proceso */
+.process{background:var(--deep);color:#fff;overflow:hidden}
+.process h2{color:#fff}.process .lead{color:rgba(255,255,255,.7)}.process .eyebrow{color:var(--accent-2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;counter-reset:s}
+.step{padding:30px 26px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);counter-increment:s}
+.step::before{content:"0" counter(s);font-family:'Fraunces',serif;font-size:42px;color:var(--accent-2);display:block;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:8px}.step p{font-size:14px;color:rgba(255,255,255,.65)}
+
+/* reservar */
+.book{background:linear-gradient(180deg,var(--bg),#e9efe9)}
+.book-box{margin-top:50px;background:#fff;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:300px minmax(0,1fr);min-height:560px}
+.book-side{background:var(--deep);color:#fff;padding:38px 30px;position:relative;overflow:hidden}
+.book-side::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--accent);opacity:.25;filter:blur(50px);bottom:-100px;right:-100px}
+.book-side h3{font-size:24px;margin-bottom:26px;position:relative}
+.sum{position:relative;display:grid;gap:18px;font-size:14px}
+.sum div span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-2);margin-bottom:3px}
+.sum div b{font-weight:500;font-size:16px}
+.sum .empty{opacity:.45}
+.book-main{padding:38px 42px;min-width:0}
+.prog{display:flex;gap:8px;margin-bottom:30px}
+.prog i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:.4s}.prog i.on{background:var(--accent)}
+.pane{display:none;animation:in .5s}.pane.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.pane h4{font-family:'Fraunces',serif;font-weight:500;font-size:26px;margin-bottom:6px}
+.pane .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:.25s;background:#fff;text-align:left;font-family:inherit;font-size:15px;color:var(--ink);width:100%}
+.opt:hover{border-color:var(--accent);transform:translateX(4px)}
+.opt.sel{border-color:var(--accent);background:rgba(111,208,196,.15)}
+.opt small{color:var(--muted);font-size:13px}
+.days{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+.day{flex:none;width:68px;padding:14px 0;border-radius:16px;border:1.5px solid var(--line);text-align:center;cursor:pointer;background:#fff;font-family:inherit;color:var(--ink);transition:.25s}
+.day small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.day b{font-family:'Fraunces',serif;font-size:24px;font-weight:500}
+.day:hover{border-color:var(--accent)}.day.sel{background:var(--deep);color:#fff;border-color:var(--deep)}.day.sel small{color:var(--accent-2)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:8px;min-height:60px}
+.slot{padding:12px 0;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:500;font-family:inherit;font-size:14px;color:var(--ink);transition:.2s}
+.slot:hover{border-color:var(--accent);color:var(--accent)}.slot.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.form{display:grid;gap:14px}
+.form label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.form input,.form select,.form textarea{width:100%;margin-top:6px;padding:15px 18px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:.2s;text-transform:none;letter-spacing:0}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(111,208,196,.25)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.check input{width:auto;margin-top:3px}
+.nav-b{display:flex;justify-content:space-between;margin-top:28px;align-items:center}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:14px}.back:hover{color:var(--ink)}
+.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:6px}
+.done{text-align:center;padding:20px 0}
+.done .ok{width:84px;height:84px;border-radius:50%;background:var(--accent-2);display:grid;place-items:center;margin:0 auto 22px;font-size:40px;color:var(--deep);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.done h4{font-size:32px}
+.done .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.demo-note{font-size:12px;color:var(--gold);margin-top:18px}
+
+/* opiniones */
+.quotes{background:#fff}
+.q{background:var(--bg);padding:32px;border-radius:var(--r);border:1px dashed var(--line)}
+.q p{font-family:'Fraunces',serif;font-size:19px;margin-bottom:18px}
+.q span{font-size:13px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:280px;gap:16px;margin-top:50px}
+.gal figure{grid-column:span 2;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin:0}
+.gal .g1{grid-column:span 4}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;color:var(--deep)}
+@media(max-width:620px){.gal{grid-template-columns:1fr;grid-auto-rows:220px}.gal figure,.gal .g1{grid-column:auto}}
+/* faq */
+.faq-list{max-width:800px;margin:50px auto 0}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{cursor:pointer;font-family:'Fraunces',serif;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:28px;color:var(--accent);transition:.3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:14px;max-width:680px}
+
+/* ubicación */
+.where .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:stretch}
+.info{display:grid;gap:22px;margin-top:30px}
+.info div b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.map{border-radius:var(--r);background:linear-gradient(135deg,#dfe9e6,#cfe0dc);display:grid;place-items:center;color:var(--muted);font-size:14px;min-height:300px;overflow:hidden}
+.map iframe{width:100%;height:100%;border:0;min-height:300px}
+
+footer{background:var(--deep);color:rgba(255,255,255,.7);padding:60px 0 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .logo{color:#fff}
+footer small{display:block;max-width:560px;margin-top:14px;opacity:.7;font-size:12px}
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--deep);display:grid;place-items:center;box-shadow:0 10px 30px rgba(11,59,64,.5);transition:.3s}
+.wa:hover{transform:scale(1.1)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* animación al scroll */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+ nav ul{display:none}
+ .hero .wrap,.about .wrap,.where .wrap{grid-template-columns:1fr}
+ .eye-box{max-width:380px;margin:0 auto}
+ .grid3,.steps{grid-template-columns:1fr 1fr}
+ .book-box{grid-template-columns:1fr}.book-side{padding:26px}.sum{grid-template-columns:1fr 1fr}
+ .book-main{padding:28px 22px}
+ section{padding:80px 0}
+}
+@media(max-width:620px){nav .btn{padding:9px 16px;font-size:13px}.logo{font-size:18px}.logo i{transform:scale(.85)}.grid3,.steps{grid-template-columns:1fr}.form .two{grid-template-columns:1fr}.eye-box .chip{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div id="delay" hidden></div>
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo"><i></i><span id="t-brand">Centro de la Visión</span></a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#sobre-mi">Sobre mí</a></li><li><a href="#como-funciona">Cómo funciona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#donde">Dónde estoy</a></li></ul>
+  <a href="#turno" class="btn btn-primary">Pedir turno</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow rv">Centro de la Visión · Esperanza, Santa Fe</span>
+    <h1 class="rv">Oftalmología clínica y quirúrgica, <em>en Esperanza</em>.</h1>
+    <p class="lead rv">Controles, glaucoma, cataratas, cirugía láser, córnea y retina en un mismo lugar, a cargo de la Dra. Julia E. Klingler. Pedí tu turno online a cualquier hora y recibí la confirmación al instante.</p>
+    <div class="hero-cta rv">
+      <a href="#turno" class="btn btn-primary">Reservar mi turno →</a>
+      <a href="#servicios" class="btn btn-ghost">Ver qué atiendo</a>
+    </div>
+    <div class="trust rv">
+      <div><b>8 a 20 h</b><span>de lunes a viernes</span></div>
+      <div><b>Clínica + cirugía</b><span>en un solo centro</span></div>
+      <div><b>Aviso</b><span>si la agenda se demora</span></div>
+    </div>
+  </div>
+  <div class="eye-box rv">
+    <canvas id="eye" width="1000" height="1000" aria-label="Ojo animado que sigue el cursor"></canvas>
+    <div class="chip c1"><b>●</b> Turnos online las 24 h</div>
+    <div class="chip c2">Te avisamos si hay demora</div>
+  </div>
+</div></header>
+
+<section class="services" id="servicios"><div class="wrap">
+  <div class="center"><span class="eyebrow">Servicios</span><h2 class="rv">Todo lo que tu vista necesita</h2><p class="lead rv">Un solo consultorio para el control de rutina y para los tratamientos más específicos.</p></div>
+  <div class="grid3">
+    <div class="card rv"><div class="ic">👁</div><h3>Consulta y control</h3><p>Examen oftalmológico completo y control de la salud de tus ojos, con diagnóstico explicado en palabras claras.</p></div>
+    <div class="card rv"><div class="ic">◎</div><h3>Glaucoma</h3><p>Diagnóstico, seguimiento y tratamiento, incluida la cirugía de glaucoma cuando está indicada.</p></div>
+    <div class="card rv"><div class="ic">✦</div><h3>Cataratas y cirugías</h3><p>Evaluación y cirugía en el mismo centro que te atiende, con una sola profesional de referencia.</p></div>
+    <div class="card rv"><div class="ic">⌁</div><h3>Cirugía láser</h3><p>Evaluación para cirugía de miopía, astigmatismo y presbicia con láser.</p></div>
+    <div class="card rv"><div class="ic">◐</div><h3>Córnea y trasplante</h3><p>Diagnóstico y tratamiento de enfermedades de la córnea y trasplante de córnea.</p></div>
+    <div class="card rv"><div class="ic">🔬</div><h3>Retina y tumores oculares</h3><p>Estudio de la retina y atención en el centro de tumores oculares.</p></div>
+  </div>
+</div></section>
+
+<section class="about" id="sobre-mi"><div class="wrap">
+  <div class="portrait rv"><!-- Falta foto de la Dra.: poner <img src="img/doctora.jpg" alt="Dra. Julia E. Klingler"> --></div>
+  <div>
+    <span class="eyebrow">Sobre mí</span>
+    <h2 class="rv">Medicina con tiempo y con trato humano</h2>
+    <p class="lead rv">Soy médica oftalmóloga y dirijo el Centro de la Visión en Esperanza. Atiendo tanto la consulta clínica como las cirugías, para que sigas el camino completo con la misma profesional. [Texto a validar y completar por la Dra.]</p>
+    <ul class="rv">
+      <li>Oftalmología clínica y quirúrgica en un mismo centro</li>
+      <li>Equipamiento de diagnóstico en el propio consultorio</li>
+      <li>Médica egresada de [Universidad] · Matrícula Nº [____] <em style="color:var(--gold)">(completar)</em></li>
+      <li>Formación y trayectoria: [completar con la Dra.]</li>
+    </ul>
+    <a href="#turno" class="btn btn-primary rv">Quiero mi turno</a>
+  </div>
+</div></section>
+
+<section class="process" id="como-funciona"><div class="wrap">
+  <div class="center"><span class="eyebrow">Cómo funciona</span><h2 class="rv">Tu turno, claro y sin sorpresas</h2><p class="lead rv">Reservás online, te confirmamos y, si algo se mueve en la agenda, te enterás antes de salir de casa.</p></div>
+  <div class="steps">
+    <div class="step rv"><h3>Elegís el motivo</h3><p>Control, retina, glaucoma u otra consulta.</p></div>
+    <div class="step rv"><h3>Elegís día y hora</h3><p>Ves solo los horarios libres, en tiempo real.</p></div>
+    <div class="step rv"><h3>Confirmás tus datos</h3><p>Recibís la confirmación por mail al instante.</p></div>
+    <div class="step rv"><h3>Te avisamos</h3><p>Recordatorio el día anterior y aviso en la web si hoy hay demora.</p></div>
+  </div>
+</div></section>
+
+<section class="book" id="turno"><div class="wrap">
+  <div class="center"><span class="eyebrow">Turnos online</span><h2 class="rv">Reservá tu turno en menos de un minuto</h2><p class="lead rv">Elegí el motivo, el día y la hora. Llegá unos minutos antes de tu horario.</p></div>
+  <div class="book-box rv">
+    <aside class="book-side">
+      <h3>Tu turno</h3>
+      <div class="sum" id="sum">
+        <div><span>Motivo</span><b class="empty" id="s-svc">Sin elegir</b></div>
+        <div><span>Fecha</span><b class="empty" id="s-date">Sin elegir</b></div>
+        <div><span>Hora</span><b class="empty" id="s-time">Sin elegir</b></div>
+        <div><span>Lugar</span><b id="s-place">Calle 123, Ciudad</b></div>
+      </div>
+    </aside>
+    <div class="book-main">
+      <div class="prog"><i class="on"></i><i></i><i></i></div>
+
+      <div class="pane on" data-p="0">
+        <h4>¿Cuál es el motivo de tu consulta?</h4><p class="sub">Así reservamos el tiempo justo para vos.</p>
+        <div class="opts" id="opt-svc"></div>
+      </div>
+
+      <div class="pane" data-p="1">
+        <h4>Elegí el día y la hora</h4><p class="sub" id="tz-note">Horarios en hora local del consultorio.</p>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <div class="err" id="err1"></div>
+        <div class="nav-b"><button class="back" data-back>← Atrás</button><button class="btn btn-primary" id="to2">Continuar</button></div>
+      </div>
+
+      <div class="pane" data-p="2">
+        <h4>Tus datos</h4><p class="sub">Los usamos solo para confirmar tu turno, recordártelo y avisarte si hay cambios.</p>
+        <form class="form" id="form" novalidate>
+          <div class="two">
+            <label>Nombre y apellido<input name="name" autocomplete="name" required></label>
+            <label>Teléfono / WhatsApp<input name="phone" type="tel" autocomplete="tel" required></label>
+          </div>
+          <label>Email (te enviamos la confirmación y el recordatorio)<input name="email" type="email" autocomplete="email" required></label>
+          <div class="two">
+            <label>Obra social / prepaga (opcional)<input name="coverage"></label>
+            <label>¿Primera vez?<select name="first"><option>Sí, es mi primera vez</option><option>Ya soy paciente</option></select></label>
+          </div>
+          <label>Comentarios (opcional)<textarea name="notes" rows="2"></textarea></label>
+          <label class="check"><input type="checkbox" name="ok" required> Acepto que me contacten para confirmar mi turno, recordármelo y avisarme si hay cambios.</label>
+          <div class="err" id="err2"></div>
+          <div class="nav-b"><button type="button" class="back" data-back>← Atrás</button><button class="btn btn-primary" id="send" type="submit">Confirmar turno</button></div>
+        </form>
+      </div>
+
+      <div class="pane" data-p="3"><div class="done" id="done"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="quotes" id="consultorio"><div class="wrap">
+  <div class="center"><span class="eyebrow">El centro</span><h2 class="rv">Conocé dónde te vamos a atender</h2><p class="lead rv">Un espacio cómodo, con sala de espera y el equipamiento de diagnóstico en el mismo lugar.</p></div>
+  <div class="gal">
+    <figure class="rv g1"><img loading="lazy" src="img/recepcion.jpg" alt="Recepción del Centro de la Visión"><figcaption>Recepción</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="img/sala-espera.jpg" alt="Sala de espera"><figcaption>Sala de espera</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="img/consultorio.jpg" alt="Consultorio de la Dra. Klingler"><figcaption>Consultorio</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="img/estudio-1.jpg" alt="Equipos de diagnóstico"><figcaption>Diagnóstico</figcaption></figure>
+    <figure class="rv"><img loading="lazy" src="img/sala-estudios.jpg" alt="Sala de estudios"><figcaption>Sala de estudios</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="preguntas"><div class="wrap">
+  <div class="center"><span class="eyebrow">Preguntas frecuentes</span><h2 class="rv">Antes de tu consulta</h2></div>
+  <div class="faq-list rv">
+    <details><summary>¿Qué pasa si hay demora el día de mi turno?</summary><p>Si la agenda se atrasa, lo publicamos en esta web (aparece una barra amarilla arriba) y, si preferís, podés reprogramar sin cargo. Llamanos al 03496 42-9692 y buscamos otro horario. <em style="color:var(--gold)">[Texto a confirmar por la Dra.: prometer solo lo que el consultorio pueda cumplir.]</em></p></details>
+    <details><summary>¿Qué tengo que llevar a la consulta?</summary><p>Tus anteojos actuales, estudios previos si los tenés y el listado de medicación que tomás. Si te van a dilatar las pupilas, conviene venir acompañado/a.</p></details>
+    <details><summary>¿Atienden con obra social o prepaga?</summary><p>Consultá tu cobertura antes de venir, llamando al 03496 42-9692 o escribiendo a centrodelavisionesperanza@yahoo.com.ar. <em style="color:var(--gold)">[Completar con la lista de coberturas.]</em></p></details>
+    <details><summary>¿Cómo cancelo o cambio mi turno?</summary><p>Llamando al consultorio o por email, idealmente con 24 horas de anticipación, así otro paciente puede usar ese horario.</p></details>
+    <details><summary>¿Cómo me llega el recordatorio?</summary><p>Por email el día anterior a tu turno, con la dirección y la hora.</p></details>
+    <details><summary>¿Cada cuánto debo controlar mi vista?</summary><p>En general, una vez al año. Si tenés diabetes, hipertensión, antecedentes familiares de glaucoma o usás lentes de contacto, la doctora puede indicarte controles más frecuentes.</p></details>
+  </div>
+</div></section>
+
+<section class="where" id="donde" style="background:#fff"><div class="wrap">
+  <div>
+    <span class="eyebrow">Dónde estoy</span><h2 class="rv">Cómo llegar</h2>
+    <div class="info rv">
+      <div><b>Dirección</b><span id="i-addr">Calle 123, Piso 1, Ciudad</span></div>
+      <div><b>Horarios</b><span id="i-hours">Lunes a viernes de 9 a 18 h</span></div>
+      <div><b>Teléfono</b><span><a href="tel:+543496429692">03496 42-9692</a></span></div>
+      <div><b>Email</b><span id="i-mail">consultorio@ejemplo.com</span></div>
+    </div>
+  </div>
+  <div class="map rv"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=General+Belgrano+1729,+Esperanza,+Santa+Fe&output=embed"></iframe></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#"><i></i><span>Centro de la Visión · Dra. Julia E. Klingler</span></a><small>Este sitio es informativo y no reemplaza una consulta médica. Ante una urgencia (pérdida súbita de visión, dolor intenso, traumatismo) concurrí de inmediato a una guardia.</small></div>
+  <div>© <span id="yr"></span> · Todos los derechos reservados<br>Matrícula Nº ____</div>
+</div></footer>
+
+<a class="wa" id="wa" href="tel:+543496429692" aria-label="Llamar al consultorio"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+
+<script>
+/* ====================================================================
+   CONFIGURACIÓN DEL CONSULTORIO  ←  EDITAR SOLO ESTE BLOQUE
+==================================================================== */
+const CONFIG = {
+  brand: "Centro de la Visión",
+  doctor: "Dra. Julia E. Klingler",
+  address: "General Belgrano 1729, Esperanza, Santa Fe",
+  hoursText: "Lunes a viernes de 8 a 20 h",
+  phone: "03496 42-9692",
+  whatsapp: "",                       // PENDIENTE: WhatsApp del consultorio (solo dígitos, con 54). Vacío = se muestra "Llamar".
+  email: "centrodelavisionesperanza@yahoo.com.ar",
+  slotMinutes: 30,                    // PENDIENTE: duración real de cada turno (definir con la Dra.)
+  daysAhead: 30,
+  minHoursAhead: 4,
+  // 0=Dom ... 6=Sáb. Atiende lun-vie de 8 a 20 (algunos directorios dicen 8:30 a 19:00): CONFIRMAR
+  schedule: {
+    1:[["08:30","12:30"],["15:00","19:00"]],
+    2:[["08:30","12:30"],["15:00","19:00"]],
+    3:[["08:30","12:30"],["15:00","19:00"]],
+    4:[["08:30","12:30"],["15:00","19:00"]],
+    5:[["08:30","12:30"],["15:00","19:00"]]
+  },
+  services: [
+    {name:"Consulta y control de la vista",  mins:30, note:"Primera consulta o control"},
+    {name:"Glaucoma",                        mins:30, note:"Diagnóstico y seguimiento"},
+    {name:"Cataratas · evaluación",          mins:30, note:"Consulta previa a cirugía"},
+    {name:"Cirugía láser · consulta",        mins:30, note:"Miopía, astigmatismo, presbicia"},
+    {name:"Córnea · consulta",               mins:30, note:"Incluye trasplante"},
+    {name:"Retina / fondo de ojo",           mins:30, note:"Puede requerir dilatación"},
+    {name:"Otra consulta",                   mins:30, note:"Contanos el motivo"}
+  ],
+  endpoint: "/api/book",
+  statusEndpoint: "/api/status"
+};
+/* ================================================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={svc:null,date:null,time:null,pane:0};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIA=["dom","lun","mar","mié","jue","vie","sáb"];
+const DIAL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+/* textos desde CONFIG */
+document.title=`${CONFIG.brand} · ${CONFIG.doctor} · Turnos online`;
+$('#i-addr').textContent=CONFIG.address;$('#s-place').textContent=CONFIG.address;
+$('#i-hours').textContent=CONFIG.hoursText;$('#i-mail').textContent=CONFIG.email;
+if(CONFIG.whatsapp){$('#wa').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quisiera consultar por un turno.")}`;$('#wa').target='_blank'}
+$('#yr').textContent=new Date().getFullYear();
+
+/* nav + reveal */
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*70+'ms';io.observe(e)});
+
+/* tarjetas 3D */
+$$('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(800px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-6px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ojo animado */
+(function(){
+  const cv=$('#eye'),g=cv.getContext('2d'),W=1000,C=W/2;let mx=0,my=0,tx=0,ty=0,t=0,blink=0,nextBlink=120;
+  addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();tx=((e.clientX-(r.left+r.width/2))/innerWidth)*2;ty=((e.clientY-(r.top+r.height/2))/innerHeight)*2});
+  function draw(){
+    t+=.01;mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){nextBlink--;if(nextBlink<0){blink=1;nextBlink=160+Math.random()*200}}
+    blink=Math.max(0,blink-.06);const lid=Math.sin(blink*Math.PI);
+    g.clearRect(0,0,W,W);
+    // halo
+    const h=g.createRadialGradient(C,C,100,C,C,480);h.addColorStop(0,'rgba(111,208,196,.5)');h.addColorStop(1,'rgba(111,208,196,0)');g.fillStyle=h;g.fillRect(0,0,W,W);
+    // forma del ojo
+    const open=1-lid*.95;
+    g.save();g.beginPath();g.moveTo(60,C);g.quadraticCurveTo(C,C-430*open,W-60,C);g.quadraticCurveTo(C,C+430*open,60,C);g.closePath();
+    g.fillStyle='#fff';g.shadowColor='rgba(11,59,64,.35)';g.shadowBlur=60;g.shadowOffsetY=30;g.fill();g.shadowColor='transparent';g.clip();
+    // esclera sutil
+    const sc=g.createRadialGradient(C,C,150,C,C,500);sc.addColorStop(0,'#fff');sc.addColorStop(1,'#e6efec');g.fillStyle=sc;g.fillRect(0,0,W,W);
+    // iris
+    const ix=C+mx*130,iy=C+my*90,R=215;
+    const ig=g.createRadialGradient(ix,iy,30,ix,iy,R);ig.addColorStop(0,'#04262a');ig.addColorStop(.28,'#0b3b40');ig.addColorStop(.62,'#1e8c8a');ig.addColorStop(1,'#6fd0c4');
+    g.fillStyle=ig;g.beginPath();g.arc(ix,iy,R,0,7);g.fill();
+    // fibras del iris
+    g.save();g.translate(ix,iy);g.lineWidth=2;
+    for(let i=0;i<110;i++){const a=i/110*Math.PI*2+t*.05,r1=70+Math.sin(i*3.1)*10,r2=R-6-((i*37)%24);
+      g.strokeStyle=`rgba(255,255,255,${.08+((i*13)%10)/90})`;g.beginPath();g.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);g.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);g.stroke()}
+    g.restore();
+    g.strokeStyle='rgba(4,38,42,.8)';g.lineWidth=10;g.beginPath();g.arc(ix,iy,R,0,7);g.stroke();
+    // pupila
+    const pr=70+Math.sin(t*1.3)*6;g.fillStyle='#021417';g.beginPath();g.arc(ix,iy,pr,0,7);g.fill();
+    // brillos
+    g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.ellipse(ix-70,iy-80,38,28,-.5,0,7);g.fill();
+    g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(ix+60,iy+70,16,0,7);g.fill();
+    g.restore();
+    // contorno párpado
+    g.strokeStyle='rgba(11,59,64,.85)';g.lineWidth=8;g.lineCap='round';
+    g.beginPath();g.moveTo(60,C);g.quadraticCurveTo(C,C-430*open,W-60,C);g.stroke();
+    g.beginPath();g.moveTo(60,C);g.quadraticCurveTo(C,C+430*open,W-60,C);g.stroke();
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ===== aviso de demora (lo actualiza el consultorio desde /admin.html) ===== */
+(async()=>{try{
+  const r=await fetch(CONFIG.statusEndpoint);if(!r.ok)return;const j=await r.json();
+  if(j.minutes>0){const b=$('#delay');b.hidden=false;document.body.classList.add('has-delay');
+    b.textContent=j.message||`Hoy la agenda tiene una demora aproximada de ${j.minutes} minutos. Gracias por tu paciencia.`}
+}catch(e){}})();
+/* ===================== AGENDA ===================== */
+const store={
+  get(){try{return JSON.parse(localStorage.getItem('demo_turnos')||'[]')}catch(e){return[]}},
+  add(a){const l=store.get();l.push(a);localStorage.setItem('demo_turnos',JSON.stringify(l))}
+};
+let serverOK=true;
+async function takenFor(date){
+  if(CONFIG.endpoint&&serverOK){
+    try{const r=await fetch(`${CONFIG.endpoint}?date=${date}`);if(!r.ok)throw 0;const j=await r.json();return j.taken||[]}
+    catch(e){serverOK=false}
+  }
+  return store.get().filter(a=>a.date===date).map(a=>a.time);
+}
+function slotsFor(d){
+  const out=[];(CONFIG.schedule[d.getDay()]||[]).forEach(([a,b])=>{
+    let [h,m]=a.split(':').map(Number);const [H,M]=b.split(':').map(Number);
+    while(h*60+m+CONFIG.slotMinutes<=H*60+M){out.push(`${pad(h)}:${pad(m)}`);m+=CONFIG.slotMinutes;h+=Math.floor(m/60);m%=60}
+  });return out;
+}
+function go(p){
+  state.pane=p;$$('.pane').forEach(e=>e.classList.toggle('on',+e.dataset.p===p));
+  $$('.prog i').forEach((e,i)=>e.classList.toggle('on',i<=Math.min(p,2)));
+  $('#turno').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function sum(){
+  const set=(id,v)=>{const e=$(id);e.textContent=v||'Sin elegir';e.classList.toggle('empty',!v)};
+  set('#s-svc',state.svc&&state.svc.name);
+  set('#s-date',state.date&&`${DIAL[new Date(state.date+'T12:00').getDay()]} ${+state.date.slice(8)} de ${MES[+state.date.slice(5,7)-1]}`);
+  set('#s-time',state.time&&state.time+' h');
+}
+/* paso 1 */
+$('#opt-svc').innerHTML=CONFIG.services.map((s,i)=>`<button class="opt" data-i="${i}"><span>${s.name}</span><small>${s.note} · ${s.mins} min</small></button>`).join('');
+$$('#opt-svc .opt').forEach(b=>b.onclick=()=>{state.svc=CONFIG.services[b.dataset.i];$$('#opt-svc .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sum();setTimeout(()=>go(1),250)});
+/* paso 2 */
+const daysEl=$('#days'),slotsEl=$('#slots');
+(function(){
+  const now=new Date();let html='';
+  for(let i=0;i<=CONFIG.daysAhead;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    if(!(CONFIG.schedule[d.getDay()]||[]).length)continue;
+    html+=`<button class="day" data-d="${iso(d)}"><small>${DIA[d.getDay()]}</small><b>${d.getDate()}</b><small>${MES[d.getMonth()]}</small></button>`}
+  daysEl.innerHTML=html;
+})();
+$$('.day').forEach(b=>b.onclick=async()=>{
+  $$('.day').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');state.date=b.dataset.d;state.time=null;sum();
+  slotsEl.innerHTML='<span style="color:var(--muted);font-size:14px">Buscando horarios…</span>';
+  const d=new Date(state.date+'T12:00'),taken=await takenFor(state.date),min=Date.now()+CONFIG.minHoursAhead*3600e3;
+  const list=slotsFor(d).filter(t=>new Date(`${state.date}T${t}`).getTime()>min);
+  slotsEl.innerHTML=list.length?list.map(t=>`<button class="slot" data-t="${t}" ${taken.includes(t)?'disabled':''}>${t}</button>`).join(''):'<span style="color:var(--muted);font-size:14px">No quedan horarios este día. Probá con otro.</span>';
+  $$('.slot').forEach(s=>s.onclick=()=>{$$('.slot').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');state.time=s.dataset.t;sum();$('#err1').textContent=''});
+});
+$('#to2').onclick=()=>{if(!state.date||!state.time){$('#err1').textContent='Elegí un día y un horario para continuar.';return}go(2)};
+$$('[data-back]').forEach(b=>b.onclick=()=>go(state.pane-1));
+/* paso 3 */
+$('#form').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));const err=$('#err2');
+  if(!v.name||v.name.trim().length<3)return err.textContent='Escribí tu nombre y apellido.';
+  if(!/^[+\d][\d\s\-()]{6,}$/.test(v.phone||''))return err.textContent='Revisá tu teléfono.';
+  if(!/^\S+@\S+\.\S+$/.test(v.email||''))return err.textContent='Revisá tu email: ahí te llega la confirmación.';
+  if(!v.ok)return err.textContent='Necesitamos tu autorización para contactarte.';
+  err.textContent='';const btn=$('#send');btn.disabled=true;btn.textContent='Confirmando…';
+  const appt={date:state.date,time:state.time,service:state.svc.name,name:v.name.trim(),phone:v.phone.trim(),email:v.email.trim(),coverage:v.coverage||'',first:v.first,notes:v.notes||'',duration:state.svc.mins};
+  let demo=false;
+  if(CONFIG.endpoint&&serverOK){
+    try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(appt)});
+      if(r.status===409){btn.disabled=false;btn.textContent='Confirmar turno';err.textContent='Ese horario se acaba de ocupar. Volvé y elegí otro.';return}
+      if(!r.ok)throw 0}catch(x){serverOK=false;demo=true}
+  }else demo=true;
+  if(demo)store.add(appt);
+  finish(appt,demo);
+};
+function finish(a,demo){
+  const dt=new Date(`${a.date}T${a.time}`),end=new Date(dt.getTime()+a.duration*60000);
+  const f=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const title=`Turno · ${CONFIG.brand} (${CONFIG.doctor})`;
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Consultorio//ES\r\nBEGIN:VEVENT\r\nUID:${Date.now()}@consultorio\r\nDTSTAMP:${f(new Date())}\r\nDTSTART:${f(dt)}\r\nDTEND:${f(end)}\r\nSUMMARY:${title}\r\nLOCATION:${CONFIG.address}\r\nDESCRIPTION:${a.service}\r\nBEGIN:VALARM\r\nTRIGGER:-PT1H\r\nACTION:DISPLAY\r\nDESCRIPTION:Turno en 1 hora\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+  const icsUrl='data:text/calendar;charset=utf8,'+encodeURIComponent(ics);
+  const gcal=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${f(dt)}/${f(end)}&location=${encodeURIComponent(CONFIG.address)}&details=${encodeURIComponent(a.service)}`;
+  const wa=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Hola, soy ${a.name}. Reservé turno para el ${DIAL[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1} a las ${a.time} (${a.service}).`)}`;
+  $('#done').innerHTML=`<div class="ok">✓</div><h4>¡Turno confirmado, ${a.name.split(' ')[0]}!</h4>
+   <p style="color:var(--muted);margin-top:10px">${DIAL[dt.getDay()]} ${dt.getDate()} de ${MES[dt.getMonth()]} · ${a.time} h<br>${a.service}<br>${CONFIG.address}</p>
+   <p style="margin-top:16px;font-size:14px">Te enviamos la confirmación a <b>${a.email}</b> y un recordatorio el día anterior. Si la agenda se demora, lo vas a ver en esta web. Llegá unos minutos antes.</p>
+   <div class="acts"><a class="btn btn-primary" href="${icsUrl}" download="turno.ics">Agregar al calendario</a><a class="btn btn-ghost" href="${gcal}" target="_blank" rel="noopener">Google Calendar</a>${CONFIG.whatsapp?`<a class="btn btn-ghost" href="${wa}" target="_blank" rel="noopener">Avisar por WhatsApp</a>`:`<a class="btn btn-ghost" href="tel:+543496429692">Llamar al consultorio</a>`}</div>
+   ${demo?'<p class="demo-note">MODO DEMO: el turno quedó guardado solo en este navegador y no se envió ningún email. Para activar mails reales, seguí el README.</p>':''}`;
+  $$('.prog i').forEach(i=>i.classList.add('on'));go(3);
+}
+</script>
+</body>
+</html>
