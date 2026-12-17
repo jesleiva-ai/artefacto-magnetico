@@ -14,7 +14,7 @@
 1. Crear cuenta en resend.com y verificar el dominio de la doctora.
 2. En Netlify → Site settings → Environment variables:
    `RESEND_API_KEY`, `FROM_EMAIL` (ej. `Dra. Apellido <turnos@dominio.com>`), `DOCTOR_EMAIL`,
-   `DOCTOR_NAME`, `CLINIC_ADDRESS`, `TZ_CLINIC` (ej. `America/Argentina/Buenos_Aires`).
+   `DOCTOR_NAME`, `CLINIC_ADDRESS`, `CLINIC_PHONE`, `SITE_URL`, `ADMIN_TOKEN` (clave para el panel /admin.html), `TZ_CLINIC` (ej. `America/Argentina/Buenos_Aires`).
 3. Publicar (el sitio debe desplegarse con Netlify, no arrastrando solo el HTML).
 
 Sin esas variables el sitio sigue funcionando en **modo demo** (guarda en el navegador, no envía mails).

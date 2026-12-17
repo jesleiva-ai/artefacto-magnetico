@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Panel del consultorio</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#0e2a2f;margin:0;padding:24px}
+.c{max-width:640px;margin:auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 10px 40px -15px rgba(11,59,64,.3)}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:28px 0 10px}p{color:#5d7377;font-size:14px;margin:4px 0 14px}
+input{width:100%;padding:13px;border:1.5px solid #dfe6e4;border-radius:12px;font:inherit;box-sizing:border-box}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{padding:13px 18px;border-radius:12px;border:1.5px solid #dfe6e4;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.on{background:#0b3b40;color:#fff;border-color:#0b3b40}
+.ok{color:#1e8c8a;font-weight:600;min-height:22px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 6px;border-bottom:1px solid #eee}
+</style></head><body><div class="c">
+<h1>Panel del consultorio</h1><p>Solo para el personal. No compartir el código de acceso.</p>
+<input id="tok" type="password" placeholder="Código de acceso" autocomplete="current-password">
+<h2>Demora de hoy</h2><p>Se muestra en la web como una barra amarilla y se borra sola al terminar el día.</p>
+<div class="row" id="opts"></div>
+<input id="msg" placeholder="Mensaje opcional (ej.: Hoy tenemos cirugías, la agenda se demora)" style="margin-top:12px">
+<div class="ok" id="ok"></div>
+<h2>Turnos de hoy</h2><table id="list"></table>
+<script>
+const $=s=>document.querySelector(s);let sel=0;
+$('#tok').value=localStorage.adm||'';
+[0,15,30,45,60,90,120].forEach(m=>{const b=document.createElement('button');b.textContent=m?m+' min':'Sin demora';b.onclick=()=>{sel=m;[...$('#opts').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');save()};$('#opts').appendChild(b)});
+async function save(){
+  localStorage.adm=$('#tok').value;
+  const r=await fetch('/api/status',{method:'POST',headers:{'Content-Type':'application/json','x-admin-token':$('#tok').value},body:JSON.stringify({minutes:sel,message:$('#msg').value})});
+  $('#ok').textContent=r.ok?(sel?`Publicado: demora de ${sel} min`:'Listo: sin demora'):'Código incorrecto';
+}
+async function load(){
+  const d=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());
+  const r=await fetch('/api/book?list='+d,{headers:{'x-admin-token':$('#tok').value}});if(!r.ok){$('#list').innerHTML='<tr><td>Ingresá el código para ver los turnos.</td></tr>';return}
+  const j=await r.json();$('#list').innerHTML=j.items.length?j.items.map(a=>`<tr><td><b>${a.time}</b></td><td>${esc(a.name)}<br><small>${esc(a.service)}</small></td><td>${esc(a.phone)}</td></tr>`).join(''):'<tr><td>No hay turnos cargados para hoy.</td></tr>';
+}
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#tok').addEventListener('change',()=>{localStorage.adm=$('#tok').value;load()});if($('#tok').value)load();
+</script></div></body></html>

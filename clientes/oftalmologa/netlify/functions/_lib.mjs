@@ -27,6 +27,6 @@ export function patientEmail(a, kind) {
   <p style="background:#f6f4ef;padding:16px;border-radius:12px;line-height:1.7">
     <b>${esc(prettyDate(a.date))}</b> a las <b>${esc(a.time)} h</b><br>
     ${esc(a.service)}<br>${doc}<br>${addr}</p>
-  <p>${kind === "reminder" ? "Si no podés venir, avisanos por WhatsApp así liberamos el horario." : "Te vamos a enviar un recordatorio el día anterior. Si necesitás cambiarlo, avisanos con 24 h de anticipación."}</p>
+  <p>${kind === "reminder" ? `Si no podés venir, avisanos al ${esc(process.env.CLINIC_PHONE || "consultorio")} así liberamos el horario. El día del turno, si la agenda se demora, lo publicamos en ${esc(process.env.SITE_URL || "nuestra web")}.` : "Te vamos a enviar un recordatorio el día anterior. Si necesitás cambiarlo, avisanos con 24 h de anticipación. Llegá unos minutos antes."}</p>
   <p style="font-size:12px;color:#5d7377">Llevá tus anteojos actuales y estudios previos, si los tenés.</p></div>`;
 }

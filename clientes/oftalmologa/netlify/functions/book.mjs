@@ -10,7 +10,15 @@ export default async (req) => {
   const store = getStore("turnos");
 
   if (req.method === "GET") {
-    const date = new URL(req.url).searchParams.get("date") || "";
+    const q = new URL(req.url).searchParams;
+    const date = q.get("date") || "";
+    // listado completo del día (para la secretaria): requiere token
+    if (q.get("list")) {
+      if (!process.env.ADMIN_TOKEN || req.headers.get("x-admin-token") !== process.env.ADMIN_TOKEN) return json({ error: "no autorizado" }, 401);
+      const { blobs } = await store.list({ prefix: `${q.get("list")}/` });
+      const items = await Promise.all(blobs.map(b => store.get(b.key, { type: "json" })));
+      return json({ items: items.filter(Boolean).sort((a, b) => a.time.localeCompare(b.time)) });
+    }
     if (!DATE.test(date)) return json({ error: "fecha inválida" }, 400);
     const { blobs } = await store.list({ prefix: `${date}/` });
     return json({ taken: blobs.map(b => b.key.split("/")[1]) });
